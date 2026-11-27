@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 11/27/2026 11:34:05
+Generated: 11/27/2026 11:35:44
 Project Path: D:\DEV\personal\collabskus
 ===============================================================================
 
@@ -34,10 +34,14 @@ D:\DEV\PERSONAL\COLLABSKUS
 +---CollabsKus.BlazorWebAssembly
 |   |   App.razor
 |   |   CollabsKus.BlazorWebAssembly.csproj
+|   |   CollabsKus.BlazorWebAssembly.csproj.user
 |   |   Program.cs
 |   |   README.md
 |   |   _Imports.razor
 |   |   
+|   +---bin
+|   |   \---Debug
+|   |       \---net11.0
 |   +---Components
 |   |       CalendarGrid.razor
 |   |       CalendarGrid.razor.css
@@ -64,6 +68,31 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |       SolarPosition.cs
 |   |       TimeResponse.cs
 |   |       
+|   +---obj
+|   |   |   CollabsKus.BlazorWebAssembly.csproj.nuget.dgspec.json
+|   |   |   CollabsKus.BlazorWebAssembly.csproj.nuget.g.props
+|   |   |   CollabsKus.BlazorWebAssembly.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   \---Debug
+|   |       \---net11.0
+|   |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+|   |           |   CollabsKus.BlazorWebAssembly.AssemblyInfo.cs
+|   |           |   CollabsKus.BlazorWebAssembly.AssemblyInfoInputs.cache
+|   |           |   CollabsKus.BlazorWebAssembly.assets.cache
+|   |           |   CollabsKus.BlazorWebAssembly.csproj.AssemblyReference.cache
+|   |           |   CollabsKus.BlazorWebAssembly.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   CollabsKus.BlazorWebAssembly.GlobalUsings.g.cs
+|   |           |   rpswa.dswa.cache.json
+|   |           |   staticwebassets.removed.txt
+|   |           |   
+|   |           +---hotreload
+|   |           |       Microsoft.DotNet.HotReload.WebAssembly.Browser.dll
+|   |           |       
+|   |           +---ref
+|   |           +---refint
+|   |           \---staticwebassets
 |   +---Pages
 |   |       BlogDetail.razor
 |   |       BlogDetail.razor.css
@@ -134,6 +163,8 @@ D:\DEV\PERSONAL\COLLABSKUS
 |       |           2026-04-24-sambat.md
 |       |           2026-07-15-good-morning.md
 |       |           hello-world.md
+|       |           README.md
+|       |           SUMMARY.md
 |       |           
 |       +---css
 |       |       app.css
@@ -150,6 +181,32 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |   HomePageTests.cs
 |   |   TestServerManager.cs
 |   |   
+|   +---bin
+|   |   \---Debug
+|   |       \---net11.0
+|   +---obj
+|   |   |   CollabsKus.PlaywrightTests.csproj.nuget.dgspec.json
+|   |   |   CollabsKus.PlaywrightTests.csproj.nuget.g.props
+|   |   |   CollabsKus.PlaywrightTests.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   \---Debug
+|   |       \---net11.0
+|   |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+|   |           |   CollabsKus.PlaywrightTests.AssemblyInfo.cs
+|   |           |   CollabsKus.PlaywrightTests.AssemblyInfoInputs.cache
+|   |           |   CollabsKus.PlaywrightTests.assets.cache
+|   |           |   CollabsKus.PlaywrightTests.csproj.AssemblyReference.cache
+|   |           |   CollabsKus.PlaywrightTests.genautoregisteredextensionsinputcache.cache
+|   |           |   CollabsKus.PlaywrightTests.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   CollabsKus.PlaywrightTests.gentestingplatformentrypointinputcache.cache
+|   |           |   CollabsKus.PlaywrightTests.GlobalUsings.g.cs
+|   |           |   MicrosoftTestingPlatformEntryPoint.cs
+|   |           |   SelfRegisteredExtensions.cs
+|   |           |   
+|   |           +---ref
+|   |           \---refint
 |   \---Properties
 |           launchSettings.json
 |           
@@ -157,9 +214,35 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |   CollabsKus.Tests.csproj
 |   |   GlobalUsings.cs
 |   |   
+|   +---bin
+|   |   \---Debug
+|   |       \---net11.0
 |   +---Models
 |   |       MoonPhaseTests.cs
 |   |       
+|   +---obj
+|   |   |   CollabsKus.Tests.csproj.nuget.dgspec.json
+|   |   |   CollabsKus.Tests.csproj.nuget.g.props
+|   |   |   CollabsKus.Tests.csproj.nuget.g.targets
+|   |   |   project.assets.json
+|   |   |   project.nuget.cache
+|   |   |   
+|   |   \---Debug
+|   |       \---net11.0
+|   |           |   .NETCoreApp,Version=v11.0.AssemblyAttributes.cs
+|   |           |   CollabsKus.Tests.AssemblyInfo.cs
+|   |           |   CollabsKus.Tests.AssemblyInfoInputs.cache
+|   |           |   CollabsKus.Tests.assets.cache
+|   |           |   CollabsKus.Tests.csproj.AssemblyReference.cache
+|   |           |   CollabsKus.Tests.genautoregisteredextensionsinputcache.cache
+|   |           |   CollabsKus.Tests.GeneratedMSBuildEditorConfig.editorconfig
+|   |           |   CollabsKus.Tests.gentestingplatformentrypointinputcache.cache
+|   |           |   CollabsKus.Tests.GlobalUsings.g.cs
+|   |           |   MicrosoftTestingPlatformEntryPoint.cs
+|   |           |   SelfRegisteredExtensions.cs
+|   |           |   
+|   |           +---ref
+|   |           \---refint
 |   +---Services
 |   |       BlogServiceTests.cs
 |   |       CalendarProjectionTests.cs
@@ -185,6 +268,8 @@ D:\DEV\PERSONAL\COLLABSKUS
 |           TestLocations.cs
 |           
 +---docs
+|   |   README.md
+|   |   SUMMARY.md
 |   |   telemetry.md
 |   |   
 |   \---llm
@@ -194,6 +279,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |           instructions.txt
 |           kathmandu-time.png
 |           memory.md
+|           README.md
 |           Reset-SSMS-CurrentUser.ps1
 |           
 \---scripts
@@ -9612,11 +9698,10 @@ MODIFIED: 11/16/2026 15:09:03
 ================================================================================
 FILE: :\DEV\personal\collabskus\gitbook-docs.yaml
 SIZE: 0.4 KB
-MODIFIED: 11/20/2026 23:36:11
+MODIFIED: 11/27/2026 11:35:34
 ================================================================================
 
 $schema: https://api.gitbook.com/gitbook-docs.yaml
-version: 1
 site:
   title: CollabsKus
   structure:
@@ -9637,7 +9722,7 @@ site:
 
 
 ===============================================================================
-EXPORT COMPLETED: 11/27/2026 11:34:16
+EXPORT COMPLETED: 11/27/2026 11:35:55
 Total Files Exported: 112
 Output File: .\docs\llm\dump.txt
 ===============================================================================
