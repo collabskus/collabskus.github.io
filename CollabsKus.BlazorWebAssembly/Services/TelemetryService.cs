@@ -1,4 +1,4 @@
-using CollabsKus.BlazorWebAssembly.Settings;
+﻿using CollabsKus.BlazorWebAssembly.Settings;
 using Microsoft.Extensions.Options;
 using Microsoft.JSInterop;
 
@@ -14,8 +14,17 @@ public sealed class TelemetryService : ITelemetryService, IAsyncDisposable
    public TelemetryService(IJSRuntime jsRuntime, IOptions<TelemetryOptions> options)
    {
       _options = ResolveOptions(options);
-      _module = new Lazy<Task<IJSObjectReference>>(
-         () => jsRuntime.InvokeAsync<IJSObjectReference>("import", ModulePath).AsTask());
+      _module = new Lazy<Task<IJSObjectReference>>(async () =>
+      {
+         try
+         {
+            return await jsRuntime.InvokeAsync<IJSObjectReference>("import", ModulePath);
+         }
+         catch
+         {
+            throw;
+         }
+      });
    }
 
    public Task InitializeAsync() =>
