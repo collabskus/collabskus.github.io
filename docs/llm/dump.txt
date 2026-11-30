@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 11/30/2026 07:48:00
+Generated: 11/30/2026 15:03:45
 Project Path: D:\DEV\personal\collabskus
 ===============================================================================
 
@@ -10897,7 +10897,7 @@ MODIFIED: 04/24/2026 11:06:21
 ================================================================================
 FILE: :\DEV\personal\collabskus\Directory.Packages.props
 SIZE: 0.54 KB
-MODIFIED: 11/27/2026 11:37:19
+MODIFIED: 11/30/2026 15:02:32
 ================================================================================
 
 <Project>
@@ -10908,7 +10908,7 @@ MODIFIED: 11/27/2026 11:37:19
     <PackageVersion Include="Markdig" Version="1.6.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" />
-    <PackageVersion Include="TUnit" Version="1.87.12" />
+    <PackageVersion Include="TUnit" Version="1.90.0" />
     <PackageVersion Include="Microsoft.Playwright" Version="1.65.1" />
   </ItemGroup>
 </Project>
@@ -10941,7 +10941,7 @@ site:
 
 
 ===============================================================================
-EXPORT COMPLETED: 11/30/2026 07:48:20
+EXPORT COMPLETED: 11/30/2026 15:03:59
 Total Files Exported: 112
 Output File: .\docs\llm\dump.txt
 ===============================================================================
