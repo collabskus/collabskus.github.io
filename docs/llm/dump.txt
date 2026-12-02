@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/02/2026 16:02:23
+Generated: 12/02/2026 16:07:50
 Project Path: D:\DEV\personal\collabskus
 ===============================================================================
 
@@ -10348,13 +10348,12 @@ MODIFIED: 11/10/2026 14:59:04
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\ExternalServiceStubs.cs
-SIZE: 4.6 KB
-MODIFIED: 12/02/2026 15:46:07
+SIZE: 4.77 KB
+MODIFIED: 12/02/2026 16:07:22
 ================================================================================
 
 using System.Globalization;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace CollabsKus.PlaywrightTests;
 
@@ -10408,8 +10407,16 @@ internal static class ExternalServiceStubs
       if (string.IsNullOrWhiteSpace(url))
          return Task.CompletedTask;
 
-      var pattern = new Regex("^" + Regex.Escape(url) + "(?:[?#].*)?$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
-      return context.RouteAsync(pattern, route => FulfillAsync(route, body));
+      string endpoint = url;
+      return context.RouteAsync(candidate => IsSameEndpoint(candidate, endpoint), route => FulfillAsync(route, body));
+   }
+
+   private static bool IsSameEndpoint(string candidate, string endpoint)
+   {
+      if (!candidate.StartsWith(endpoint, StringComparison.Ordinal))
+         return false;
+
+      return candidate.Length == endpoint.Length || candidate[endpoint.Length] is '?' or '#';
    }
 
    private static Task FulfillAsync(IRoute route, Func<string> body)
@@ -20675,7 +20682,7 @@ MODIFIED: 12/02/2026 15:58:29
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/02/2026 16:02:49
+EXPORT COMPLETED: 12/02/2026 16:08:09
 Total Files Exported: 120
 Output File: .\docs\llm\dump.txt
 ===============================================================================
