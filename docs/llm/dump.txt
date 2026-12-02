@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/02/2026 15:31:49
+Generated: 12/02/2026 15:50:07
 Project Path: D:\DEV\personal\collabskus
 ===============================================================================
 
@@ -337,6 +337,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |   staticwebassets.development.json
 |   |           |   staticwebassets.references.upToDateCheck.txt
 |   |           |   staticwebassets.removed.txt
+|   |           |   staticwebassets.upToDateCheck.txt
 |   |           |   swae.build.ex.cache
 |   |           |   wasm-bootjson-build.complete.stamp
 |   |           |   wasm-bootjson-build.stamp
@@ -359,7 +360,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |       2mau3pzxk9-{0}-wcqyr45rut-wcqyr45rut.gz
 |   |           |       2zxgs4tsnx-{0}-wvv4updlri-wvv4updlri.gz
 |   |           |       3eoqy7gj56-{0}-x13qrcnytc-x13qrcnytc.gz
-|   |           |       3fggfcmk2o-{0}-k2aej2foio-k2aej2foio.gz
+|   |           |       3fggfcmk2o-{0}-g1p2eatnt9-g1p2eatnt9.gz
 |   |           |       3p6j8oeurv-{0}-k995wshqjs-k995wshqjs.gz
 |   |           |       3rlo0yi078-{0}-ldl9n57ejg-ldl9n57ejg.gz
 |   |           |       3uswc3e8aj-{0}-punqig44zl-punqig44zl.gz
@@ -423,7 +424,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |       d3xctdbsm8-{0}-noiytmvos5-noiytmvos5.gz
 |   |           |       d4e2tqfm2s-{0}-wxc1i6x8wl-wxc1i6x8wl.gz
 |   |           |       d88qnt9z0r-{0}-97w21dt5mi-97w21dt5mi.gz
-|   |           |       dfreyn5klh-{0}-tapj1g5qjb-tapj1g5qjb.gz
+|   |           |       dfreyn5klh-{0}-rqjdvls5w6-rqjdvls5w6.gz
 |   |           |       dkj70biooi-{0}-c7tmrl7o78-c7tmrl7o78.gz
 |   |           |       dmdeonll3k-{0}-dgudlqqov0-dgudlqqov0.gz
 |   |           |       dt9uy83tyq-{0}-lc2coeb9zo-lc2coeb9zo.gz
@@ -443,7 +444,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |       hgqrv5guzs-{0}-v2wl2ofnv0-v2wl2ofnv0.gz
 |   |           |       hrjml8rnq5-{0}-5mztpustxn-5mztpustxn.gz
 |   |           |       hvoxex7kkn-{0}-y9dv3vqaru-y9dv3vqaru.gz
-|   |           |       hy9mv8x1ap-{0}-1wgo5gi7n4-1wgo5gi7n4.gz
+|   |           |       hy9mv8x1ap-{0}-d45ej2ftz6-d45ej2ftz6.gz
 |   |           |       i5ajtya2i1-{0}-x9soo596wt-x9soo596wt.gz
 |   |           |       i9f8699y30-{0}-gtk4obwfrf-gtk4obwfrf.gz
 |   |           |       ij6nso3rd7-{0}-27dj2avfu5-27dj2avfu5.gz
@@ -465,12 +466,12 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |       kg2rqbsgux-{0}-s3uaucuyu9-s3uaucuyu9.gz
 |   |           |       kmbcczlmqv-{0}-en41szi0ab-en41szi0ab.gz
 |   |           |       kz9p261qc5-{0}-9ocfasplqd-9ocfasplqd.gz
-|   |           |       kz9phdb5sl-{0}-q1kvlrwqf7-q1kvlrwqf7.gz
+|   |           |       kz9phdb5sl-{0}-kyce42a8a4-kyce42a8a4.gz
 |   |           |       l3vbqzhj1w-{0}-wkzlyf0kf5-wkzlyf0kf5.gz
 |   |           |       l7rbbbd4fi-{0}-tie9daveb3-tie9daveb3.gz
 |   |           |       lbxpns34i1-{0}-h06an5551r-h06an5551r.gz
 |   |           |       ld1lncdl4a-{0}-qpvbvfywsd-qpvbvfywsd.gz
-|   |           |       lh59ob944f-{0}-m0yndkik7f-m0yndkik7f.gz
+|   |           |       lh59ob944f-{0}-zf3p16h61s-zf3p16h61s.gz
 |   |           |       lj3msr1lhw-{0}-silvgrpf2n-silvgrpf2n.gz
 |   |           |       ljeibr96ow-{0}-3qtycdw0wr-3qtycdw0wr.gz
 |   |           |       lm00a84zr9-{0}-zf4sy4xuv3-zf4sy4xuv3.gz
@@ -508,7 +509,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |       pzqxcw519k-{0}-xtl39bnlne-xtl39bnlne.gz
 |   |           |       q3154k5biw-{0}-pn8lsdyqsi-pn8lsdyqsi.gz
 |   |           |       q4p940erp4-{0}-mjledzavap-mjledzavap.gz
-|   |           |       qapwvyh3s0-{0}-7hyer6qjuz-7hyer6qjuz.gz
+|   |           |       qapwvyh3s0-{0}-cmwigpihbn-cmwigpihbn.gz
 |   |           |       qd7fer2fo0-{0}-wgi8vt4vkq-wgi8vt4vkq.gz
 |   |           |       qitdg1tdwz-{0}-re89t4b7m5-re89t4b7m5.gz
 |   |           |       qm96gcrzfw-{0}-62obb2odzi-62obb2odzi.gz
@@ -558,7 +559,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           |       w3jaqn3h4o-{0}-avrxlytgzn-avrxlytgzn.gz
 |   |           |       w3ur6j80u7-{0}-0golvgzk7y-0golvgzk7y.gz
 |   |           |       wuimozunwv-{0}-lhk304sl0o-lhk304sl0o.gz
-|   |           |       x3ikudnee4-{0}-mwdiyynr1h-mwdiyynr1h.gz
+|   |           |       x3ikudnee4-{0}-4figc68w7r-4figc68w7r.gz
 |   |           |       x54bdp6f69-{0}-7vpa9c5ub5-7vpa9c5ub5.gz
 |   |           |       x57r4b36iz-{0}-h0en30vv0c-h0en30vv0c.gz
 |   |           |       xf0qnn73p1-{0}-31oo3lfiw4-31oo3lfiw4.gz
@@ -939,6 +940,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 +---CollabsKus.PlaywrightTests
 |   |   BlogTests.cs
 |   |   CollabsKus.PlaywrightTests.csproj
+|   |   ExternalServiceStubs.cs
 |   |   GlobalUsings.cs
 |   |   HomePageTests.cs
 |   |   StartupDiagnosticsTests.cs
@@ -1205,6 +1207,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           +---Log
 |   |           |       CollabsKus.PlaywrightTests_net11.0_x64_261202202507326.diag
 |   |           |       CollabsKus.PlaywrightTests_net11.0_x64_261202202547691.diag
+|   |           |       CollabsKus.PlaywrightTests_net11.0_x64_261202204940443.diag
 |   |           |       
 |   |           +---nl
 |   |           |       Microsoft.Testing.Extensions.CodeCoverage.resources.dll
@@ -1476,6 +1479,7 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |           +---Log
 |   |           |       CollabsKus.Tests_net11.0_x64_261202202507498.diag
 |   |           |       CollabsKus.Tests_net11.0_x64_261202202547691.diag
+|   |           |       CollabsKus.Tests_net11.0_x64_261202204940624.diag
 |   |           |       
 |   |           +---nl
 |   |           |       Microsoft.Testing.Extensions.CodeCoverage.resources.dll
@@ -8094,8 +8098,8 @@ MODIFIED: 12/02/2026 13:34:00
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\wwwroot\js\boot.js
-SIZE: 48.63 KB
-MODIFIED: 12/02/2026 13:38:00
+SIZE: 52.45 KB
+MODIFIED: 12/02/2026 15:44:48
 ================================================================================
 
 (function () {
@@ -8117,7 +8121,8 @@ MODIFIED: 12/02/2026 13:38:00
     var MAX_ISSUE_BODY = 6000;
 
     var WASM_SIMD_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11];
-    var WASM_EH_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 8, 1, 6, 0, 6, 64, 25, 11, 11];
+    var WASM_EXNREF_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 16, 1, 14, 0, 2, 105, 31, 64, 1, 3, 0, 0, 11, 0, 11, 26, 11];
+    var TRAILING_PUNCTUATION = '.,:;\'"`)]}>';
 
     var RE_INTEGRITY = /integrity|digest|subresource/i;
     var RE_NOT_APP_CONTENT = /magic (word|number)|expected magic|at byte 0\b|@\+0\b|HTTP status code is not ok|Unexpected token '?<|expected expression, got '<'|is not valid JSON/i;
@@ -8125,7 +8130,9 @@ MODIFIED: 12/02/2026 13:38:00
     var RE_FRAMEWORK_SYNTAX = /SyntaxError[^\n]*_framework\//;
     var RE_FATAL = /CompileError|LinkError|(browser|engine)[^\n]{0,20}(doesn't|does not) support|Please use a modern version/i;
     var RE_STARTUP = /Failed to start platform|Unhandled exception|crit:|ManagedError|System\.\w+Exception|Microsoft\.[\w.]+Exception/i;
-    var RE_URL = /https?:\/\/[^\s'"()<>,]+/g;
+    var RE_URL = /https?:\/\/[^\s'"`()<>,]+/g;
+    var RE_OPTIONAL_ASSET = /\.(?:pdb|map|symbols)$/i;
+    var RE_ASSET_PATH = /\.(?:m?js|wasm|json|dat|css)$/i;
 
     var CAUSES = {
         noWebAssembly: {
@@ -8141,10 +8148,10 @@ MODIFIED: 12/02/2026 13:38:00
         unsupportedBrowser: {
             title: 'Your browser is too old for this app',
             summary: 'WebAssembly works here, but this browser reported that it is missing features the .NET runtime needs.',
-            explanation: 'The .NET WebAssembly runtime relies on WebAssembly SIMD and WebAssembly exception handling. Mainstream browsers added both between 2021 and 2023. This browser was tested before anything was downloaded, and it reported at least one of them as unavailable, so starting the runtime would fail.',
+            explanation: 'The .NET WebAssembly runtime needs WebAssembly SIMD and the current form of WebAssembly exception handling (exnref). Chrome and Edge 137, Firefox 131 and Safari 18.4 or later have both; on iPhone and iPad that means iOS or iPadOS 18.4 or later. Some devices never get them, for example older iPhones that stop at iOS 16 and older 32-bit Android phones. This browser was tested before anything was downloaded, and it reported at least one of them as unavailable, so starting the runtime would fail.',
             steps: [
-                'Update your browser to its latest version.',
-                'If updates are not possible on this device (for example an older phone or tablet), try another browser or another device.',
+                'Update your browser to its latest version, or on iPhone and iPad update iOS or iPadOS.',
+                'If updates are not possible on this device (for example an older phone or tablet), try another device.',
                 'If you believe your browser is up to date, choose “Try anyway” and send us the technical details if it still fails.'
             ],
             canTryAnyway: true
@@ -8329,11 +8336,18 @@ MODIFIED: 12/02/2026 13:38:00
         return full === originPrefix || full.indexOf(originPrefix + '/') === 0;
     }
 
+    function localPath(url) {
+        return absolute(url).slice(originPrefix.length).split('?')[0].split('#')[0];
+    }
+
     function isCritical(url) {
         if (!isLocal(url)) {
             return false;
         }
-        var path = absolute(url).slice(originPrefix.length).split('?')[0].split('#')[0];
+        var path = localPath(url);
+        if (RE_OPTIONAL_ASSET.test(path)) {
+            return false;
+        }
         return path.indexOf('/_framework/') !== -1
             || /\/appsettings\.json$/i.test(path)
             || /\/(js|css)\/[^\/]+\.(js|css)$/i.test(path)
@@ -8394,8 +8408,12 @@ MODIFIED: 12/02/2026 13:38:00
         };
     }
 
+    function isThenable(value) {
+        return value !== null && value !== undefined && typeof value.then === 'function';
+    }
+
     function trackRequest(url, method, source) {
-        var entry = { url: url, method: method, source: source, status: null, error: null, settled: false };
+        var entry = { url: url, method: method, source: source, status: null, error: null, contentType: '', settled: false };
         state.requests.push(entry);
         if (state.requests.length > MAX_REQUEST_ENTRIES) {
             state.requests.shift();
@@ -8423,32 +8441,42 @@ MODIFIED: 12/02/2026 13:38:00
         return 'GET';
     }
 
+    function responseType(response) {
+        try {
+            var value = response.headers ? response.headers.get('content-type') : null;
+            return value ? String(value).toLowerCase() : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
     function wrapFetch() {
         if (!originalFetch) {
             return;
         }
         window.fetch = function (input, init) {
             var result = originalFetch.apply(window, arguments);
-            if (state.ready || !result || typeof result.then !== 'function') {
+            if (state.ready || !isThenable(result)) {
                 return result;
             }
             var entry = trackRequest(requestUrl(input), requestMethod(input, init), 'fetch');
             state.pending++;
             touch();
-            var settle = function (status, error) {
+            var settle = function (status, error, contentType) {
                 if (entry.settled) {
                     return;
                 }
                 entry.settled = true;
                 entry.status = status;
                 entry.error = error;
+                entry.contentType = contentType;
                 state.pending--;
                 touch();
             };
             result.then(function (response) {
-                settle(response.status, null);
+                settle(response.status, null, responseType(response));
             }, function (error) {
-                settle(0, describeShort(error));
+                settle(0, describeShort(error), '');
             });
             return result;
         };
@@ -8496,9 +8524,20 @@ MODIFIED: 12/02/2026 13:38:00
         }
     }
 
-    function probeWasm(bytes) {
+    function validates(bytes) {
         try {
             return WebAssembly.validate(new Uint8Array(bytes));
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function compiles(bytes) {
+        if (typeof WebAssembly.Module !== 'function') {
+            return false;
+        }
+        try {
+            return new WebAssembly.Module(new Uint8Array(bytes)) instanceof WebAssembly.Module;
         } catch (e) {
             return false;
         }
@@ -8516,8 +8555,8 @@ MODIFIED: 12/02/2026 13:38:00
         }
         return {
             webAssembly: wasm,
-            webAssemblySimd: wasm && probeWasm(WASM_SIMD_PROBE),
-            webAssemblyExceptions: wasm && probeWasm(WASM_EH_PROBE),
+            webAssemblySimd: wasm && validates(WASM_SIMD_PROBE),
+            webAssemblyExceptions: wasm && compiles(WASM_EXNREF_PROBE),
             promise: typeof Promise === 'function',
             fetch: originalFetch !== null,
             localStorage: storage,
@@ -8653,6 +8692,18 @@ MODIFIED: 12/02/2026 13:38:00
         return failures.concat(resourceTimingFailures(known));
     }
 
+    function webPageResponses() {
+        var latest = latestRequests();
+        var result = [];
+        for (var i = 0; i < latest.length; i++) {
+            var entry = latest[i];
+            if (entry.settled && entry.status >= 200 && entry.status < 300 && entry.contentType.indexOf('text/html') === 0 && isCritical(entry.url)) {
+                result.push(entry);
+            }
+        }
+        return result;
+    }
+
     function criticalOnly(failures) {
         var result = [];
         for (var i = 0; i < failures.length; i++) {
@@ -8663,14 +8714,56 @@ MODIFIED: 12/02/2026 13:38:00
         return result;
     }
 
+    function isDigits(text) {
+        if (text.length === 0) {
+            return false;
+        }
+        for (var i = 0; i < text.length; i++) {
+            var code = text.charCodeAt(i);
+            if (code < 48 || code > 57) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function trimTrailingPunctuation(text) {
+        var end = text.length;
+        while (end > 0 && TRAILING_PUNCTUATION.indexOf(text.charAt(end - 1)) !== -1) {
+            end--;
+        }
+        return text.slice(0, end);
+    }
+
+    function stripLineAndColumn(text) {
+        var result = text;
+        for (var pass = 0; pass < 2; pass++) {
+            var colon = result.lastIndexOf(':');
+            if (colon <= 0 || !isDigits(result.slice(colon + 1))) {
+                break;
+            }
+            result = result.slice(0, colon);
+        }
+        return result;
+    }
+
+    function cleanLogUrl(raw) {
+        var text = raw;
+        var wasmFrame = text.indexOf(':wasm-function');
+        if (wasmFrame !== -1) {
+            text = text.slice(0, wasmFrame);
+        }
+        return trimTrailingPunctuation(stripLineAndColumn(trimTrailingPunctuation(text)));
+    }
+
     function urlsFromLog() {
         var urls = [];
         var text = state.log.join('\n');
         var match = text.match(RE_URL) || [];
         for (var i = 0; i < match.length; i++) {
-            var url = match[i].replace(/:\d+(:\d+)?$/, '').replace(/[.:;]+$/, '');
-            if (isCritical(url)) {
-                urls.push(absolute(url));
+            var url = cleanLogUrl(match[i]);
+            if (isCritical(url) && RE_ASSET_PATH.test(localPath(url))) {
+                addUnique(urls, absolute(url));
             }
         }
         return urls;
@@ -8786,8 +8879,20 @@ MODIFIED: 12/02/2026 13:38:00
             (others > 0 ? ' and ' + others + (others === 1 ? ' other file' : ' other files') : '') + '.';
     }
 
+    function missingFeatureDetail() {
+        var missing = state.features ? missingRequirements(state.features) : [];
+        return missing.length > 0 ? 'Missing: ' + missing.join(', ') + '.' : '';
+    }
+
+    function webPageDetail(pages) {
+        var others = pages.length - 1;
+        return 'The server sent a web page instead of ' + shortUrl(pages[0].url) +
+            (others > 0 ? ' and ' + others + (others === 1 ? ' other file' : ' other files') : '') + '.';
+    }
+
     function decide(reason, failures) {
         var text = state.log.join('\n');
+        var pages = webPageResponses();
         var isServerError = function (status) { return status >= 500 || status === 429 || status === 408; };
         var isMissing = function (status) { return status === 404 || status === 410; };
         var isOther = function () { return true; };
@@ -8797,6 +8902,9 @@ MODIFIED: 12/02/2026 13:38:00
         }
         if (firstWithStatus(failures, isServerError)) {
             return { cause: 'serverUnavailable', detail: statusDetail(failures, isServerError) };
+        }
+        if (pages.length > 0) {
+            return { cause: 'unexpectedContent', detail: webPageDetail(pages) };
         }
         if (firstWithStatus(failures, isMissing)) {
             return { cause: 'missingFiles', detail: statusDetail(failures, isMissing) };
@@ -8818,7 +8926,7 @@ MODIFIED: 12/02/2026 13:38:00
             return { cause: 'unexpectedContent', detail: '' };
         }
         if (RE_ENGINE.test(text) || RE_FRAMEWORK_SYNTAX.test(text)) {
-            return { cause: 'unsupportedEngine', detail: '' };
+            return { cause: 'unsupportedEngine', detail: missingFeatureDetail() };
         }
         if (RE_STARTUP.test(text) || reason === 'blazorError') {
             return { cause: 'startup', detail: '' };
@@ -8868,6 +8976,13 @@ MODIFIED: 12/02/2026 13:38:00
             for (var i = 0; i < failures.length; i++) {
                 var f = failures[i];
                 lines.push('  ' + f.method + ' ' + shortUrl(f.url) + ' -> ' + (f.status ? 'HTTP ' + f.status : 'no response') + (f.error ? ' (' + f.error + ')' : '') + ' [' + f.source + ']');
+            }
+        }
+        var pages = webPageResponses();
+        if (pages.length > 0) {
+            lines.push('', 'Web pages received instead of app files:');
+            for (var w = 0; w < pages.length; w++) {
+                lines.push('  ' + pages[w].method + ' ' + shortUrl(pages[w].url) + ' -> HTTP ' + pages[w].status + ' (' + pages[w].contentType + ')');
             }
         }
         lines.push('', 'Checks made after the failure:');
@@ -8935,18 +9050,22 @@ MODIFIED: 12/02/2026 13:38:00
         return Promise.all(tasks);
     }
 
+    function reloadPage() {
+        window.location.reload();
+    }
+
     function reload(refresh) {
         var pending = refresh ? refreshShell() : null;
-        if (pending) {
-            pending.then(function () { window.location.reload(); }, function () { window.location.reload(); });
-        } else {
-            window.location.reload();
+        if (pending === null) {
+            reloadPage();
+            return;
         }
+        pending.then(reloadPage, reloadPage);
     }
 
     function clearCachesAndReload() {
         if (typeof Promise !== 'function') {
-            window.location.reload();
+            reloadPage();
             return;
         }
         var tasks = [];
@@ -8961,12 +9080,10 @@ MODIFIED: 12/02/2026 13:38:00
             }));
         }
         var shell = refreshShell();
-        if (shell) {
+        if (shell !== null) {
             tasks.push(shell);
         }
-        Promise.all(tasks).then(null, function () { return null; }).then(function () {
-            window.location.reload();
-        });
+        Promise.all(tasks).then(reloadPage, reloadPage);
     }
 
     function copyReport(trigger, textArea) {
@@ -9195,11 +9312,11 @@ MODIFIED: 12/02/2026 13:38:00
             var verdict = decide(reason, results ? mergeProbes(failures, results) : failures);
             fail(verdict.cause, verdict.detail);
         };
-        if (pending) {
-            pending.then(conclude, function () { conclude(null); });
-        } else {
+        if (pending === null) {
             conclude(null);
+            return;
         }
+        pending.then(conclude, function () { conclude(null); });
     }
 
     function markReady() {
@@ -9279,7 +9396,7 @@ MODIFIED: 12/02/2026 13:38:00
         }
         try {
             var started = window.Blazor.start();
-            if (started && typeof started.then === 'function') {
+            if (isThenable(started)) {
                 started.then(null, function (error) { diagnose('startRejected', error); });
             }
         } catch (error) {
@@ -9934,8 +10051,8 @@ async function onFetch(event) {
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\BlogTests.cs
-SIZE: 9.69 KB
-MODIFIED: 11/03/2026 13:47:42
+SIZE: 9.51 KB
+MODIFIED: 12/02/2026 15:46:21
 ================================================================================
 
 namespace CollabsKus.PlaywrightTests;
@@ -9977,6 +10094,7 @@ public class BlogTests
       _playwright = await Playwright.CreateAsync();
       _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
       _sharedContext = await _browser.NewContextAsync();
+      await ExternalServiceStubs.InstallAsync(_sharedContext, BaseUrl);
    }
 
    [After(Class)]
@@ -10226,6 +10344,135 @@ MODIFIED: 11/10/2026 14:59:04
 
 
 ================================================================================
+FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\ExternalServiceStubs.cs
+SIZE: 4.6 KB
+MODIFIED: 12/02/2026 15:46:07
+================================================================================
+
+using System.Globalization;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+
+namespace CollabsKus.PlaywrightTests;
+
+internal static class ExternalServiceStubs
+{
+   private const int PreviousMonthDays = 3;
+   private const int MonthDays = 30;
+   private const int NextMonthDays = 2;
+
+   private static readonly string[] WeekdaysFull = ["आइतबार", "सोमबार", "मंगलबार", "बुधबार", "बिहिबार", "शुक्रबार", "शनिबार"];
+   private static readonly string[] WeekdaysMini = ["आ", "सो", "मं", "बु", "बि", "शु", "श"];
+
+   private static readonly JsonDocumentOptions SettingsOptions = new()
+   {
+      CommentHandling = JsonCommentHandling.Skip,
+      AllowTrailingCommas = true
+   };
+
+   private static readonly Dictionary<string, string> CorsHeaders = new()
+   {
+      ["Access-Control-Allow-Origin"] = "*",
+      ["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS",
+      ["Access-Control-Allow-Headers"] = "*"
+   };
+
+   public static async Task InstallAsync(IBrowserContext context, string baseUrl)
+   {
+      using JsonDocument settings = await LoadSettingsAsync(baseUrl);
+      JsonElement root = settings.RootElement;
+
+      JsonElement api = root.GetProperty("CalendarApi");
+      JsonElement logger = root.GetProperty("ApiLogger");
+      TimeSpan utcOffset = TimeSpan.FromMinutes(root.GetProperty("Location").GetProperty("UtcOffsetMinutes").GetInt32());
+
+      await RouteJsonAsync(context, api.GetProperty("TodayUrl").GetString(), () => CalendarJson(utcOffset));
+      await RouteJsonAsync(context, api.GetProperty("TimeUrl").GetString(), () => TimeJson(utcOffset));
+      await RouteJsonAsync(context, logger.GetProperty("NotesUrl").GetString(), () => "{}");
+      await RouteJsonAsync(context, logger.GetProperty("VaultUrl").GetString(), () => "{}");
+   }
+
+   private static async Task<JsonDocument> LoadSettingsAsync(string baseUrl)
+   {
+      var settingsUri = new Uri(new Uri(baseUrl.TrimEnd('/') + "/"), "appsettings.json");
+      using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+      await using Stream stream = await httpClient.GetStreamAsync(settingsUri);
+      return await JsonDocument.ParseAsync(stream, SettingsOptions);
+   }
+
+   private static Task RouteJsonAsync(IBrowserContext context, string? url, Func<string> body)
+   {
+      if (string.IsNullOrWhiteSpace(url))
+         return Task.CompletedTask;
+
+      var pattern = new Regex("^" + Regex.Escape(url) + "(?:[?#].*)?$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+      return context.RouteAsync(pattern, route => FulfillAsync(route, body));
+   }
+
+   private static Task FulfillAsync(IRoute route, Func<string> body)
+   {
+      bool isPreflight = string.Equals(route.Request.Method, "OPTIONS", StringComparison.OrdinalIgnoreCase);
+      return route.FulfillAsync(new RouteFulfillOptions
+      {
+         Status = isPreflight ? 204 : 200,
+         Headers = CorsHeaders,
+         ContentType = "application/json",
+         Body = isPreflight ? string.Empty : body()
+      });
+   }
+
+   private static string CalendarJson(TimeSpan utcOffset)
+   {
+      int dayOfMonth = Math.Min((DateTime.UtcNow + utcOffset).Day, MonthDays);
+      int todayIndex = PreviousMonthDays + dayOfMonth - 1;
+      var days = new List<object>();
+
+      for (int i = 0; i < PreviousMonthDays; i++)
+         days.Add(new { bs = $"{29 + i}", ad = $"{10 + i}", tag = "pre" });
+
+      for (int i = 0; i < MonthDays; i++)
+         days.Add(new { bs = $"{i + 1}", ad = $"{13 + i}", tag = PreviousMonthDays + i == todayIndex ? "today" : null });
+
+      for (int i = 0; i < NextMonthDays; i++)
+         days.Add(new { bs = $"{i + 1}", ad = $"{i + 1}", tag = "next" });
+
+      return JsonSerializer.Serialize(new
+      {
+         message = "ok",
+         res = new
+         {
+            name = "Baisakh",
+            year = "2083",
+            eng1 = "Apr",
+            eng2 = "May",
+            engYear = 2026,
+            weeksNeFull = WeekdaysFull,
+            weeksNeMini = WeekdaysMini,
+            days
+         }
+      });
+   }
+
+   private static string TimeJson(TimeSpan utcOffset)
+   {
+      DateTime now = DateTime.UtcNow + utcOffset;
+      int hour = now.Hour % 12 == 0 ? 12 : now.Hour % 12;
+      return JsonSerializer.Serialize(new
+      {
+         hour = hour.ToString(CultureInfo.InvariantCulture),
+         min = now.Minute.ToString(CultureInfo.InvariantCulture),
+         sec = now.Second.ToString(CultureInfo.InvariantCulture),
+         apOrPm = now.Hour < 12 ? "AM" : "PM",
+         hourNE = string.Empty,
+         minNE = string.Empty,
+         secNE = string.Empty
+      });
+   }
+}
+
+
+
+================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\GlobalUsings.cs
 SIZE: 0.13 KB
 MODIFIED: 06/10/2026 13:25:16
@@ -10240,8 +10487,8 @@ global using TUnit.Core;
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\HomePageTests.cs
-SIZE: 11.7 KB
-MODIFIED: 11/03/2026 13:47:42
+SIZE: 11.32 KB
+MODIFIED: 12/02/2026 15:46:21
 ================================================================================
 
 namespace CollabsKus.PlaywrightTests;
@@ -10297,6 +10544,7 @@ public class HomePageTests
       {
          Permissions = []   // deny geolocation → Kathmandu-only mode
       });
+      await ExternalServiceStubs.InstallAsync(_sharedContext, BaseUrl);
    }
 
    [After(Class)]
@@ -10429,9 +10677,6 @@ public class HomePageTests
    public async Task CalendarGrid_RendersSevenDayColumns()
    {
       await NavigateAsync();
-      // CalendarGrid renders only after the external calendar API has returned
-      // (it gates on CalendarData != null). Auto-wait on the locator handles
-      // that latency; in practice the API responds well within our timeout.
       var dayNameLocator = _page.Locator(".calendar-header .day-name");
       await dayNameLocator.First.WaitForAsync(new LocatorWaitForOptions
       {
@@ -10514,6 +10759,7 @@ public class HomePageTests
          Permissions = ["geolocation"],
          Geolocation = new Geolocation { Latitude = 40.7128f, Longitude = -74.006f }
       });
+      await ExternalServiceStubs.InstallAsync(geoContext, BaseUrl);
 
       var geoPage = await geoContext.NewPageAsync();
       geoPage.SetDefaultTimeout(AppReadyTimeoutMs);
@@ -10565,8 +10811,8 @@ MODIFIED: 03/03/2026 19:27:30
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\StartupDiagnosticsTests.cs
-SIZE: 4.79 KB
-MODIFIED: 12/02/2026 13:37:23
+SIZE: 5.72 KB
+MODIFIED: 12/02/2026 15:46:21
 ================================================================================
 
 namespace CollabsKus.PlaywrightTests;
@@ -10606,6 +10852,7 @@ public class StartupDiagnosticsTests
          Permissions = [],
          ServiceWorkers = ServiceWorkerPolicy.Block
       });
+      await ExternalServiceStubs.InstallAsync(_sharedContext, BaseUrl);
    }
 
    [After(Class)]
@@ -10692,6 +10939,27 @@ public class StartupDiagnosticsTests
 
       await Assert.That(cause).IsEqualTo("unsupportedBrowser");
       await Assert.That(tryAnyway).IsEqualTo(1);
+   }
+
+   [Test]
+   public async Task MissingExnrefExceptionHandling_ShowsTooOldScreen()
+   {
+      await _page.AddInitScriptAsync("WebAssembly.Module = function () { throw new WebAssembly.CompileError('exnref is not supported'); };");
+
+      string cause = await WaitForErrorScreenAsync();
+      string? summary = await _page.Locator("#boot-error .boot-error-summary").TextContentAsync();
+
+      await Assert.That(cause).IsEqualTo("unsupportedBrowser");
+      await Assert.That(summary!.Contains("exception handling", StringComparison.Ordinal)).IsTrue();
+   }
+
+   [Test]
+   public async Task OptionalDebugFile404_DoesNotDecideCause()
+   {
+      await RespondWithStatusAsync("**/_framework/*.pdb", 404);
+      await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 200);
+
+      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("unexpectedContent");
    }
 
    private Task GotoAsync() =>
@@ -20404,7 +20672,7 @@ MODIFIED: 12/02/2026 15:25:50
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/02/2026 15:32:18
-Total Files Exported: 119
+EXPORT COMPLETED: 12/02/2026 15:50:29
+Total Files Exported: 120
 Output File: .\docs\llm\dump.txt
 ===============================================================================
