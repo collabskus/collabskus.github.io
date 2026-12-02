@@ -47,6 +47,7 @@
     private const string SunElementId = "sun-display-root";
 
     private readonly CancellationTokenSource _lifetime = new();
+    private readonly CancellationToken _lifetimeToken;
     private readonly SemaphoreSlim _calendarGate = new(1, 1);
     private readonly SemaphoreSlim _clockGate = new(1, 1);
 
@@ -83,6 +84,11 @@
             "Calendar data is unavailable right now. Time, moon and sun keep working offline.",
         _ => null
     };
+
+    public Home()
+    {
+        _lifetimeToken = _lifetime.Token;
+    }
 
     protected override void OnInitialized()
     {
@@ -177,7 +183,7 @@
 
     private async Task ResolveUserLocationAsync()
     {
-        var location = await GeolocationService.GetCurrentLocationAsync(_lifetime.Token);
+        var location = await GeolocationService.GetCurrentLocationAsync(_lifetimeToken);
         if (location is null || _disposed)
         {
             return;
@@ -193,7 +199,7 @@
         try
         {
             using var timer = new PeriodicTimer(interval);
-            while (await timer.WaitForNextTickAsync(_lifetime.Token))
+            while (await timer.WaitForNextTickAsync(_lifetimeToken))
             {
                 try
                 {
@@ -243,14 +249,14 @@
 
         try
         {
-            if (await CalendarService.SyncClockAsync(_lifetime.Token))
+            if (await CalendarService.SyncClockAsync(_lifetimeToken))
             {
                 _currentTime = CalendarService.GetCurrentKathmanduTime();
                 UpdateLastUpdated();
                 await RenderAsync();
             }
         }
-        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested)
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested)
         {
         }
         finally
@@ -269,7 +275,7 @@
         try
         {
             _lastCalendarCheck = Today;
-            var snapshot = await CalendarService.GetCalendarAsync(_lifetime.Token);
+            var snapshot = await CalendarService.GetCalendarAsync(_lifetimeToken);
             if (snapshot is not null)
             {
                 _calendar = snapshot;
@@ -279,7 +285,7 @@
             UpdateLastUpdated();
             await RenderAsync();
         }
-        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested)
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested)
         {
         }
         finally
@@ -349,20 +355,28 @@
         }
 
         _disposed = true;
-        _lifetime.Cancel();
 
-        if (_pageMonitor is not null)
+        try
         {
-            try
-            {
-                await _pageMonitor.InvokeVoidAsync("dispose");
-                await _pageMonitor.DisposeAsync();
-            }
-            catch (JSException)
-            {
-            }
-        }
+            await _lifetime.CancelAsync();
 
-        _dotNetRef?.Dispose();
+            if (_pageMonitor is not null)
+            {
+                try
+                {
+                    await _pageMonitor.InvokeVoidAsync("dispose");
+                    await _pageMonitor.DisposeAsync();
+                }
+                catch (JSException)
+                {
+                }
+            }
+
+            _dotNetRef?.Dispose();
+        }
+        finally
+        {
+            _lifetime.Dispose();
+        }
     }
 }

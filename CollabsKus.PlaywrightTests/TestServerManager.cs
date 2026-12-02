@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
 
 namespace CollabsKus.PlaywrightTests;
 
@@ -67,7 +69,7 @@ internal static class TestServerManager
       {
          StartInfo = new ProcessStartInfo
          {
-            FileName = "dotnet",
+            FileName = ResolveDotnetPath(),
             // --no-hot-reload prevents the server from restarting when source
             // files change during a test run, which would cause intermittent failures.
             Arguments = $"run --project \"{blazorProject}\" --urls {DefaultBaseUrl} --no-launch-profile --no-hot-reload",
@@ -88,7 +90,7 @@ internal static class TestServerManager
       {
          try
          {
-            var response = await httpClient.GetAsync(DefaultBaseUrl);
+            using var response = await httpClient.GetAsync(DefaultBaseUrl);
             if (response.IsSuccessStatusCode) return;
          }
          catch { }
@@ -102,6 +104,49 @@ internal static class TestServerManager
 
       throw new TimeoutException($"Dev server did not respond at {DefaultBaseUrl} within 120 s.");
    }
+
+   /// <summary>
+   /// Resolves the dotnet host to an absolute path so the server is never
+   /// launched through an unqualified PATH lookup.
+   /// </summary>
+   private static string ResolveDotnetPath()
+   {
+      string fileName = OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet";
+
+      string? hostPath = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH");
+      if (IsExistingAbsoluteFile(hostPath))
+         return hostPath;
+
+      string? processPath = Environment.ProcessPath;
+      if (IsExistingAbsoluteFile(processPath)
+          && string.Equals(Path.GetFileName(processPath), fileName, StringComparison.OrdinalIgnoreCase))
+         return processPath;
+
+      var candidateDirectories = new List<string?>
+      {
+         Environment.GetEnvironmentVariable("DOTNET_ROOT"),
+         Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", ".."))
+      };
+      candidateDirectories.AddRange(
+         (Environment.GetEnvironmentVariable("PATH") ?? string.Empty)
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+
+      foreach (string? directory in candidateDirectories)
+      {
+         if (string.IsNullOrWhiteSpace(directory) || !Path.IsPathFullyQualified(directory))
+            continue;
+
+         string candidate = Path.Combine(directory, fileName);
+         if (File.Exists(candidate))
+            return candidate;
+      }
+
+      throw new FileNotFoundException(
+          $"Could not locate '{fileName}'. Set DOTNET_ROOT or add the .NET SDK directory to PATH.");
+   }
+
+   private static bool IsExistingAbsoluteFile([NotNullWhen(true)] string? path) =>
+      !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path) && File.Exists(path);
 
    private static async Task StopAsync()
    {
@@ -156,7 +201,7 @@ internal static class TestServerManager
       if (OperatingSystem.IsWindows())
       {
          // netstat -ano on Windows lists PID for each connection
-         cmd = "cmd.exe";
+         cmd = Path.Combine(Environment.SystemDirectory, "cmd.exe");
          args = $"/c for /f \"tokens=5\" %a in ('netstat -ano ^| findstr :{Port}.*LISTENING') do taskkill /PID %a /F";
       }
       else

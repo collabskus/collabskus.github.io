@@ -93,7 +93,7 @@ export function init(config) {
         environment: config.environment || "Production",
         sdkUrl: config.sdkUrl,
         cloudRole: config.cloudRole || ""
-    });
+    }).catch(error => disable(error instanceof Error ? error.message : String(error)));
 }
 
 export function trackPageView(name, uri) {

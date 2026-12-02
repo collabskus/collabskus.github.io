@@ -1,6 +1,6 @@
 # Kathmandu Calendar & Time
 
-Blazor WebAssembly (.NET 10) app for Kathmandu, Nepal: live Nepal time, Bikram Sambat calendar, moon phase with tithi/paksha, and a sun tracker. Hosted for free on GitHub Pages at https://collabskus.github.io and installable as an offline-capable PWA.
+Blazor WebAssembly (.NET 11) app for Kathmandu, Nepal: live Nepal time, Bikram Sambat calendar, moon phase with tithi/paksha, and a sun tracker. Hosted for free on GitHub Pages at https://collabskus.github.io and installable as an offline-capable PWA.
 
 ## Features
 
@@ -15,7 +15,7 @@ Blazor WebAssembly (.NET 10) app for Kathmandu, Nepal: live Nepal time, Bikram S
 
 | Data | Source | Offline behaviour |
 |------|--------|-------------------|
-| App shell, assets, blog | Service worker cache (`service-worker.published.js`) | Served from cache; a banner offers reload when a new version is deployed |
+| App shell, assets, blog | Service worker cache (`service-worker.published.js`) | Served from cache; a banner offers reload when a new version is deployed (the worker accepts `SKIP_WAITING` only from its own origin) |
 | Calendar month | Calendar API, cached in `localStorage` per Kathmandu date | Saved month is reused; "today" is advanced locally while inside the same month, otherwise the saved month is shown with a notice |
 | Clock offset | Time API, cached in `localStorage` (`CalendarApi:ClockOffsetCacheMinutes`) | Falls back to the fixed UTC offset from `Location:UtcOffsetMinutes` |
 | Moon and sun | Calculated in C# | Always available |
@@ -67,9 +67,11 @@ dotnet test CollabsKus.PlaywrightTests/CollabsKus.PlaywrightTests.csproj
 
 The dev server listens on http://localhost:5267 and https://localhost:7212. The development service worker is a no-op; offline support only applies to published builds.
 
+Playwright tests start the dev server themselves unless `BASE_URL` is set. The `dotnet` host is resolved to an absolute path from `DOTNET_HOST_PATH`, the running host, `DOTNET_ROOT`, the runtime directory or `PATH`.
+
 ## Deployment
 
-`.github/workflows/deploy.yml` builds, publishes and deploys to GitHub Pages on push to `main`/`master`, rewriting `<base href>` for project sites. The service worker derives its base path from its registration scope.
+`.github/workflows/deploy.yml` builds, publishes and deploys to GitHub Pages on push to `main`/`master`, rewriting `<base href>` for project sites. Permissions are granted per job: `build` gets `contents: read`, `deploy` gets `pages: write` and `id-token: write`; the workflow default is none. The service worker derives its base path from its registration scope.
 
 ## Notes
 

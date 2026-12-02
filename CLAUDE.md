@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Blazor WebAssembly (.NET 10) single-page app displaying a Kathmandu Calendar & Time with Bikram Sambat calendar, real-time clock, moon phase calculations, and solar position tracking. Deploys automatically to GitHub Pages and works offline as a PWA after the first visit.
+Blazor WebAssembly (.NET 11) single-page app displaying a Kathmandu Calendar & Time with Bikram Sambat calendar, real-time clock, moon phase calculations, and solar position tracking. Deploys automatically to GitHub Pages and works offline as a PWA after the first visit.
 
 ## Commands
 
@@ -24,7 +24,7 @@ Dev server runs at `http://localhost:5267` / `https://localhost:7212`.
 
 **Component hierarchy**: `App.razor` → `MainLayout.razor` → `Home.razor` → `TimeDisplay`, `DateCards`, `MoonDisplay`, `Sundisplay`, `CalendarGrid`. Each component has a paired `.razor.css`.
 
-**`Home.razor` is the state hub**: renders immediately from local calculations, then runs cancellable `PeriodicTimer` loops (clock tick, clock sync check, calendar check) configured by `Refresh`. Refreshes are gated against overlap and also triggered by online/visibility events and Kathmandu day rollover.
+**`Home.razor` is the state hub**: renders immediately from local calculations, then runs cancellable `PeriodicTimer` loops (clock tick, clock sync check, calendar check) configured by `Refresh`. Refreshes are gated against overlap and also triggered by online/visibility events and Kathmandu day rollover. The lifetime token is captured once in the constructor; `DisposeAsync` awaits `CancelAsync()` and then disposes the `CancellationTokenSource`.
 
 **Services** (registered in `Program.cs`):
 - `KathmanduCalendarService` — calendar and clock offset; checks memory, then `ILocalCache`, then the API; projects or marks saved calendars stale when offline.
@@ -42,4 +42,4 @@ Dev server runs at `http://localhost:5267` / `https://localhost:7212`.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds, publishes and deploys to GitHub Pages on push to `main`/`master`, setting the base path for user vs project sites.
+`.github/workflows/deploy.yml` builds, publishes and deploys to GitHub Pages on push to `main`/`master`, setting the base path for user vs project sites. Keep workflow-level `permissions: {}` and grant write permissions only on the job that needs them.
