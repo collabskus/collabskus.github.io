@@ -1,3 +1,7 @@
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=collabskus_collabskus.github.io&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=collabskus_collabskus.github.io)
+
+[Tiny Tool Town](https://www.tinytooltown.com/tools/kathmandu-time/)!
+
 # Kathmandu Calendar & Time
 
 Blazor WebAssembly (.NET 11) app for Kathmandu, Nepal: live Nepal time, Bikram Sambat calendar, moon phase with tithi/paksha, and a sun tracker. Hosted for free on GitHub Pages at https://collabskus.github.io and installable as an offline-capable PWA.
