@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/02/2026 10:35:27
+Generated: 12/02/2026 10:59:09
 Project Path: D:\DEV\personal\collabskus
 ===============================================================================
 
@@ -192,16 +192,20 @@ D:\DEV\PERSONAL\COLLABSKUS
 |   |   telemetry.md
 |   |   
 |   \---llm
-|           claude-conversation.md
-|           claude.md
-|           dump.txt
-|           instructions.txt
-|           kathmandu-time.png
-|           memory.md
-|           README.md
-|           Reset-SSMS-CurrentUser.ps1
-|           sonar.json
-|           
+|       |   claude-conversation.md
+|       |   claude.md
+|       |   dump.txt
+|       |   instructions.txt
+|       |   kathmandu-time.png
+|       |   memory.md
+|       |   README.md
+|       |   Reset-SSMS-CurrentUser.ps1
+|       |   sonar.json
+|       |   
+|       \---vendor
+|           \---claude
+|                   1.md
+|                   
 \---scripts
         update-blog-manifest.py
         
@@ -509,8 +513,8 @@ MODIFIED: 02/08/2026 10:21:22
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\.github\workflows\deploy.yml
-SIZE: 2.72 KB
-MODIFIED: 11/10/2026 14:57:52
+SIZE: 2.67 KB
+MODIFIED: 12/02/2026 10:46:16
 ================================================================================
 
 name: Build and Deploy Blazor WASM to GitHub Pages
@@ -519,10 +523,7 @@ on:
   push:
     branches: [ main, master ]
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: "pages"
@@ -531,6 +532,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout
@@ -599,7 +602,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    
+    permissions:
+      pages: write
+      id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -3142,8 +3148,8 @@ MODIFIED: 04/24/2026 13:25:59
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\Pages\Home.razor
-SIZE: 10.61 KB
-MODIFIED: 11/03/2026 14:33:07
+SIZE: 10.9 KB
+MODIFIED: 12/02/2026 10:46:06
 ================================================================================
 
 @page "/"
@@ -3195,6 +3201,7 @@ MODIFIED: 11/03/2026 14:33:07
     private const string SunElementId = "sun-display-root";
 
     private readonly CancellationTokenSource _lifetime = new();
+    private readonly CancellationToken _lifetimeToken;
     private readonly SemaphoreSlim _calendarGate = new(1, 1);
     private readonly SemaphoreSlim _clockGate = new(1, 1);
 
@@ -3231,6 +3238,11 @@ MODIFIED: 11/03/2026 14:33:07
             "Calendar data is unavailable right now. Time, moon and sun keep working offline.",
         _ => null
     };
+
+    public Home()
+    {
+        _lifetimeToken = _lifetime.Token;
+    }
 
     protected override void OnInitialized()
     {
@@ -3325,7 +3337,7 @@ MODIFIED: 11/03/2026 14:33:07
 
     private async Task ResolveUserLocationAsync()
     {
-        var location = await GeolocationService.GetCurrentLocationAsync(_lifetime.Token);
+        var location = await GeolocationService.GetCurrentLocationAsync(_lifetimeToken);
         if (location is null || _disposed)
         {
             return;
@@ -3341,7 +3353,7 @@ MODIFIED: 11/03/2026 14:33:07
         try
         {
             using var timer = new PeriodicTimer(interval);
-            while (await timer.WaitForNextTickAsync(_lifetime.Token))
+            while (await timer.WaitForNextTickAsync(_lifetimeToken))
             {
                 try
                 {
@@ -3391,14 +3403,14 @@ MODIFIED: 11/03/2026 14:33:07
 
         try
         {
-            if (await CalendarService.SyncClockAsync(_lifetime.Token))
+            if (await CalendarService.SyncClockAsync(_lifetimeToken))
             {
                 _currentTime = CalendarService.GetCurrentKathmanduTime();
                 UpdateLastUpdated();
                 await RenderAsync();
             }
         }
-        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested)
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested)
         {
         }
         finally
@@ -3417,7 +3429,7 @@ MODIFIED: 11/03/2026 14:33:07
         try
         {
             _lastCalendarCheck = Today;
-            var snapshot = await CalendarService.GetCalendarAsync(_lifetime.Token);
+            var snapshot = await CalendarService.GetCalendarAsync(_lifetimeToken);
             if (snapshot is not null)
             {
                 _calendar = snapshot;
@@ -3427,7 +3439,7 @@ MODIFIED: 11/03/2026 14:33:07
             UpdateLastUpdated();
             await RenderAsync();
         }
-        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested)
+        catch (OperationCanceledException) when (_lifetimeToken.IsCancellationRequested)
         {
         }
         finally
@@ -3497,21 +3509,29 @@ MODIFIED: 11/03/2026 14:33:07
         }
 
         _disposed = true;
-        _lifetime.Cancel();
 
-        if (_pageMonitor is not null)
+        try
         {
-            try
-            {
-                await _pageMonitor.InvokeVoidAsync("dispose");
-                await _pageMonitor.DisposeAsync();
-            }
-            catch (JSException)
-            {
-            }
-        }
+            await _lifetime.CancelAsync();
 
-        _dotNetRef?.Dispose();
+            if (_pageMonitor is not null)
+            {
+                try
+                {
+                    await _pageMonitor.InvokeVoidAsync("dispose");
+                    await _pageMonitor.DisposeAsync();
+                }
+                catch (JSException)
+                {
+                }
+            }
+
+            _dotNetRef?.Dispose();
+        }
+        finally
+        {
+            _lifetime.Dispose();
+        }
     }
 }
 
@@ -5987,12 +6007,12 @@ public sealed class TelemetryOptions : IAppOptions
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\wwwroot\404.html
-SIZE: 0.75 KB
-MODIFIED: 04/24/2026 11:35:31
+SIZE: 0.76 KB
+MODIFIED: 12/02/2026 10:46:12
 ================================================================================
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>CollabsKus</title>
@@ -6312,8 +6332,8 @@ MODIFIED: 11/03/2026 14:34:41
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\wwwroot\js\interop.js
-SIZE: 10.12 KB
-MODIFIED: 11/03/2026 14:34:22
+SIZE: 10.16 KB
+MODIFIED: 12/02/2026 10:46:08
 ================================================================================
 
 (function () {
@@ -6431,8 +6451,8 @@ MODIFIED: 11/03/2026 14:34:22
     };
 
     function lerpHex(c1, c2, t) {
-        var r1 = parseInt(c1.slice(1, 3), 16), g1 = parseInt(c1.slice(3, 5), 16), b1 = parseInt(c1.slice(5, 7), 16);
-        var r2 = parseInt(c2.slice(1, 3), 16), g2 = parseInt(c2.slice(3, 5), 16), b2 = parseInt(c2.slice(5, 7), 16);
+        var r1 = Number.parseInt(c1.slice(1, 3), 16), g1 = Number.parseInt(c1.slice(3, 5), 16), b1 = Number.parseInt(c1.slice(5, 7), 16);
+        var r2 = Number.parseInt(c2.slice(1, 3), 16), g2 = Number.parseInt(c2.slice(3, 5), 16), b2 = Number.parseInt(c2.slice(5, 7), 16);
         var r = Math.round(r1 + (r2 - r1) * t), g = Math.round(g1 + (g2 - g1) * t), b = Math.round(b1 + (b2 - b1) * t);
         return 'rgb(' + r + ',' + g + ',' + b + ')';
     }
@@ -6645,8 +6665,8 @@ MODIFIED: 11/03/2026 14:34:22
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\wwwroot\js\telemetry.js
-SIZE: 3.67 KB
-MODIFIED: 11/03/2026 14:34:22
+SIZE: 3.75 KB
+MODIFIED: 12/02/2026 10:46:10
 ================================================================================
 
 const State = Object.freeze({ Idle: "idle", Loading: "loading", Ready: "ready", Disabled: "disabled" });
@@ -6744,7 +6764,7 @@ export function init(config) {
         environment: config.environment || "Production",
         sdkUrl: config.sdkUrl,
         cloudRole: config.cloudRole || ""
-    });
+    }).catch(error => disable(error instanceof Error ? error.message : String(error)));
 }
 
 export function trackPageView(name, uri) {
@@ -6794,8 +6814,8 @@ self.addEventListener('fetch', () => { });
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\wwwroot\service-worker.published.js
-SIZE: 2.32 KB
-MODIFIED: 11/03/2026 14:34:41
+SIZE: 2.39 KB
+MODIFIED: 12/02/2026 10:46:12
 ================================================================================
 
 self.importScripts('./service-worker-assets.js');
@@ -6803,6 +6823,9 @@ self.addEventListener('install', event => event.waitUntil(onInstall(event)));
 self.addEventListener('activate', event => event.waitUntil(onActivate(event)));
 self.addEventListener('fetch', event => event.respondWith(onFetch(event)));
 self.addEventListener('message', event => {
+    if (event.origin !== self.location.origin) {
+        return;
+    }
     if (event.data && event.data.type === 'SKIP_WAITING') {
         self.skipWaiting();
     }
@@ -7490,12 +7513,14 @@ MODIFIED: 03/03/2026 19:27:30
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\TestServerManager.cs
-SIZE: 5.47 KB
-MODIFIED: 11/03/2026 13:47:42
+SIZE: 7.18 KB
+MODIFIED: 12/02/2026 10:46:50
 ================================================================================
 
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
 
 namespace CollabsKus.PlaywrightTests;
 
@@ -7563,7 +7588,7 @@ internal static class TestServerManager
       {
          StartInfo = new ProcessStartInfo
          {
-            FileName = "dotnet",
+            FileName = ResolveDotnetPath(),
             // --no-hot-reload prevents the server from restarting when source
             // files change during a test run, which would cause intermittent failures.
             Arguments = $"run --project \"{blazorProject}\" --urls {DefaultBaseUrl} --no-launch-profile --no-hot-reload",
@@ -7584,7 +7609,7 @@ internal static class TestServerManager
       {
          try
          {
-            var response = await httpClient.GetAsync(DefaultBaseUrl);
+            using var response = await httpClient.GetAsync(DefaultBaseUrl);
             if (response.IsSuccessStatusCode) return;
          }
          catch { }
@@ -7598,6 +7623,49 @@ internal static class TestServerManager
 
       throw new TimeoutException($"Dev server did not respond at {DefaultBaseUrl} within 120 s.");
    }
+
+   /// <summary>
+   /// Resolves the dotnet host to an absolute path so the server is never
+   /// launched through an unqualified PATH lookup.
+   /// </summary>
+   private static string ResolveDotnetPath()
+   {
+      string fileName = OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet";
+
+      string? hostPath = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH");
+      if (IsExistingAbsoluteFile(hostPath))
+         return hostPath;
+
+      string? processPath = Environment.ProcessPath;
+      if (IsExistingAbsoluteFile(processPath)
+          && string.Equals(Path.GetFileName(processPath), fileName, StringComparison.OrdinalIgnoreCase))
+         return processPath;
+
+      var candidateDirectories = new List<string?>
+      {
+         Environment.GetEnvironmentVariable("DOTNET_ROOT"),
+         Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", ".."))
+      };
+      candidateDirectories.AddRange(
+         (Environment.GetEnvironmentVariable("PATH") ?? string.Empty)
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+
+      foreach (string? directory in candidateDirectories)
+      {
+         if (string.IsNullOrWhiteSpace(directory) || !Path.IsPathFullyQualified(directory))
+            continue;
+
+         string candidate = Path.Combine(directory, fileName);
+         if (File.Exists(candidate))
+            return candidate;
+      }
+
+      throw new FileNotFoundException(
+          $"Could not locate '{fileName}'. Set DOTNET_ROOT or add the .NET SDK directory to PATH.");
+   }
+
+   private static bool IsExistingAbsoluteFile([NotNullWhen(true)] string? path) =>
+      !string.IsNullOrWhiteSpace(path) && Path.IsPathFullyQualified(path) && File.Exists(path);
 
    private static async Task StopAsync()
    {
@@ -7652,7 +7720,7 @@ internal static class TestServerManager
       if (OperatingSystem.IsWindows())
       {
          // netstat -ano on Windows lists PID for each connection
-         cmd = "cmd.exe";
+         cmd = Path.Combine(Environment.SystemDirectory, "cmd.exe");
          args = $"/c for /f \"tokens=5\" %a in ('netstat -ano ^| findstr :{Port}.*LISTENING') do taskkill /PID %a /F";
       }
       else
@@ -9651,7 +9719,7 @@ site:
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/02/2026 10:35:33
+EXPORT COMPLETED: 12/02/2026 10:59:16
 Total Files Exported: 112
 Output File: .\docs\llm\dump.txt
 ===============================================================================
