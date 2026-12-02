@@ -8,6 +8,7 @@
    <title>Kathmandu Calendar & Time</title>
    <base href="/" />
    <link rel="stylesheet" href="css/app.css" />
+   <link rel="stylesheet" href="css/boot.css" />
    <link rel="icon" type="image/png" href="favicon.png" />
    <link href="CollabsKus.BlazorWebAssembly.styles.css" rel="stylesheet" />
    <link href="manifest.webmanifest" rel="manifest" />
@@ -17,11 +18,17 @@
 
 <body>
    <div id="app">
-      <svg class="loading-progress">
-         <circle r="40%" cx="50%" cy="50%" />
-         <circle r="40%" cx="50%" cy="50%" />
-      </svg>
-      <div class="loading-progress-text"></div>
+      <div id="boot-loading" role="status">
+         <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+         </svg>
+         <div class="loading-progress-text"></div>
+         <p id="boot-hint" class="boot-hint" hidden>This is taking longer than usual. The first visit downloads the .NET runtime; later visits load from cache.</p>
+      </div>
+      <noscript>
+         <p class="boot-noscript">Kathmandu Calendar &amp; Time is a Blazor WebAssembly application and needs JavaScript. Please enable JavaScript for this site and reload the page.</p>
+      </noscript>
    </div>
 
    <div id="blazor-error-ui">
@@ -45,9 +52,26 @@
          }
       }(window.location));
    </script>
+   <script src="js/boot.js"></script>
    <script src="js/interop.js"></script>
    <script src="js/pwa.js"></script>
-   <script src="_framework/blazor.webassembly.js"></script>
+   <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+   <script>
+      (function () {
+         if (window.collabsBoot) {
+            return;
+         }
+         if (window.Blazor && typeof window.Blazor.start === 'function') {
+            window.Blazor.start();
+            return;
+         }
+         var hint = document.getElementById('boot-hint');
+         if (hint) {
+            hint.textContent = 'The app could not finish loading. Please check your connection and reload the page.';
+            hint.removeAttribute('hidden');
+         }
+      }());
+   </script>
 </body>
 
 </html>

@@ -26,6 +26,14 @@ Blazor WebAssembly (.NET 11) app for Kathmandu, Nepal: live Nepal time, Bikram S
 
 `localStorage` is checked before any API request. Connectivity changes, tab visibility and Kathmandu midnight trigger a refresh. The footer shows an Offline badge when the browser is offline.
 
+## Startup diagnostics
+
+`index.html` loads `js/boot.js` before `blazor.webassembly.js` (`autostart="false"`); `boot.js` starts Blazor and replaces a frozen spinner with a full-page explanation when startup fails. See [docs/startup-diagnostics.md](docs/startup-diagnostics.md).
+
+- "Too old" is only ever concluded from WebAssembly feature probes run before anything downloads.
+- After startup begins, HTTP evidence wins: a 503 from GitHub Pages is reported as a temporary hosting problem with automatic retries, never as an old browser.
+- `window.collabsBoot.report()` returns the startup report from the browser console.
+
 ## Configuration
 
 Every tunable value lives in `CollabsKus.BlazorWebAssembly/wwwroot/appsettings.json` and is bound to a validated options class in `Settings/`:
@@ -55,8 +63,8 @@ CollabsKus.BlazorWebAssembly/
 │                 MoonPhaseService, SolarPositionService, GeolocationService, ApiLoggerService,
 │                 BlogService, TelemetryService, NepaliNumerals
 ├── Settings/     Options classes and validation
-└── wwwroot/      appsettings.json, index.html, css/, js/interop.js, js/pwa.js, js/telemetry.js,
-                  service-worker(.published).js, manifest.webmanifest, blog/
+└── wwwroot/      appsettings.json, index.html, css/app.css, css/boot.css, js/boot.js, js/interop.js,
+                  js/pwa.js, js/telemetry.js, service-worker(.published).js, manifest.webmanifest, blog/
 CollabsKus.Tests/            TUnit unit tests
 CollabsKus.PlaywrightTests/  Playwright end-to-end tests
 ```

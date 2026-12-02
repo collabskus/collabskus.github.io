@@ -1,0 +1,249 @@
+[hidden] {
+    display: none !important;
+}
+
+.boot-hint {
+    max-width: 22rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+.boot-noscript {
+    max-width: 30rem;
+    margin: 20vh auto 0;
+    padding: 1rem 1.25rem;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.boot-error {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2500;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 2rem 1rem;
+    background: #6a5acd;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+.boot-error-card {
+    max-width: 44rem;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.boot-error-head {
+    padding: 2rem 2.25rem 1.75rem;
+    background: #f56565;
+    background: linear-gradient(135deg, #f56565, #ed8936);
+    color: #fff;
+}
+
+.boot-error-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    line-height: 2.5rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.boot-error-brand {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 0.25rem;
+}
+
+.boot-error-title {
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.boot-error-summary {
+    font-size: 1.02rem;
+    opacity: 0.95;
+}
+
+.boot-error-body {
+    padding: 1.75rem 2.25rem 2rem;
+}
+
+.boot-error-body h2 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin: 0 0 0.5rem;
+}
+
+.boot-error-body p {
+    margin-bottom: 1.5rem;
+}
+
+.boot-error-steps {
+    margin: 0 0 1.5rem 1.25rem;
+}
+
+.boot-error-steps li {
+    margin-bottom: 0.4rem;
+    padding-left: 0.25rem;
+}
+
+.boot-error-retry {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.boot-error-retry p {
+    display: inline-block;
+    margin: 0.2rem 0.75rem 0.2rem 0;
+    vertical-align: middle;
+}
+
+.boot-error-actions {
+    margin-bottom: 1.25rem;
+}
+
+.boot-btn {
+    display: inline-block;
+    margin: 0 0.6rem 0.6rem 0;
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.boot-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.boot-btn:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.boot-btn-primary {
+    background: #fff;
+    border-color: #fff;
+    color: #5a3e8f;
+}
+
+.boot-btn-primary:hover {
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.boot-btn-small {
+    margin: 0.2rem 0;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.82rem;
+}
+
+.boot-error-details {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.boot-error-details summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.boot-error-details[open] summary {
+    margin-bottom: 0.75rem;
+}
+
+.boot-error-report {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre;
+    resize: vertical;
+}
+
+.boot-error-footnote {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin: 0 !important;
+}
+
+@media (max-width: 40em) {
+    .boot-error {
+        padding: 0;
+    }
+
+    .boot-error-card {
+        border-radius: 0;
+        border: none;
+        min-height: 100%;
+    }
+
+    .boot-error-head,
+    .boot-error-body {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .boot-error-title {
+        font-size: 1.45rem;
+    }
+
+    .boot-error-actions .boot-btn {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+        text-align: center;
+    }
+}
