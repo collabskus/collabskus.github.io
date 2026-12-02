@@ -1,6 +1,5 @@
 ﻿using System.Globalization;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace CollabsKus.PlaywrightTests;
 
@@ -54,8 +53,16 @@ internal static class ExternalServiceStubs
       if (string.IsNullOrWhiteSpace(url))
          return Task.CompletedTask;
 
-      var pattern = new Regex("^" + Regex.Escape(url) + "(?:[?#].*)?$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
-      return context.RouteAsync(pattern, route => FulfillAsync(route, body));
+      string endpoint = url;
+      return context.RouteAsync(candidate => IsSameEndpoint(candidate, endpoint), route => FulfillAsync(route, body));
+   }
+
+   private static bool IsSameEndpoint(string candidate, string endpoint)
+   {
+      if (!candidate.StartsWith(endpoint, StringComparison.Ordinal))
+         return false;
+
+      return candidate.Length == endpoint.Length || candidate[endpoint.Length] is '?' or '#';
    }
 
    private static Task FulfillAsync(IRoute route, Func<string> body)
