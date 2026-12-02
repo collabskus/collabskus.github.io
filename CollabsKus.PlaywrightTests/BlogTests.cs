@@ -37,6 +37,7 @@ public class BlogTests
       _playwright = await Playwright.CreateAsync();
       _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
       _sharedContext = await _browser.NewContextAsync();
+      await ExternalServiceStubs.InstallAsync(_sharedContext, BaseUrl);
    }
 
    [After(Class)]

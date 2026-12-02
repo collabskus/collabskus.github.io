@@ -1,4 +1,4 @@
-namespace CollabsKus.PlaywrightTests;
+﻿namespace CollabsKus.PlaywrightTests;
 
 public class StartupDiagnosticsTests
 {
@@ -35,6 +35,7 @@ public class StartupDiagnosticsTests
          Permissions = [],
          ServiceWorkers = ServiceWorkerPolicy.Block
       });
+      await ExternalServiceStubs.InstallAsync(_sharedContext, BaseUrl);
    }
 
    [After(Class)]
@@ -121,6 +122,27 @@ public class StartupDiagnosticsTests
 
       await Assert.That(cause).IsEqualTo("unsupportedBrowser");
       await Assert.That(tryAnyway).IsEqualTo(1);
+   }
+
+   [Test]
+   public async Task MissingExnrefExceptionHandling_ShowsTooOldScreen()
+   {
+      await _page.AddInitScriptAsync("WebAssembly.Module = function () { throw new WebAssembly.CompileError('exnref is not supported'); };");
+
+      string cause = await WaitForErrorScreenAsync();
+      string? summary = await _page.Locator("#boot-error .boot-error-summary").TextContentAsync();
+
+      await Assert.That(cause).IsEqualTo("unsupportedBrowser");
+      await Assert.That(summary!.Contains("exception handling", StringComparison.Ordinal)).IsTrue();
+   }
+
+   [Test]
+   public async Task OptionalDebugFile404_DoesNotDecideCause()
+   {
+      await RespondWithStatusAsync("**/_framework/*.pdb", 404);
+      await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 200);
+
+      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("unexpectedContent");
    }
 
    private Task GotoAsync() =>

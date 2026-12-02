@@ -34,9 +34,9 @@ Dev server runs at `http://localhost:5267` / `https://localhost:7212`.
 - `SolarPositionService` — stateless; takes a `GeoLocation`.
 - `GeolocationService`, `ApiLoggerService` (`IApiLogger`), `BlogService`, `TelemetryService`.
 
-**JavaScript**: `js/interop.js` (page monitor, geolocation, storage, sun canvas), `js/pwa.js` (service worker registration and update banner), `js/telemetry.js` (Application Insights module).
+**JavaScript**: `js/boot.js` (ES5 startup diagnostics, see `docs/startup-diagnostics.md`), `js/interop.js` (page monitor, geolocation, storage, sun canvas), `js/pwa.js` (service worker registration and update banner), `js/telemetry.js` (Application Insights module).
 
-**Testing**: TUnit with async assertions. Use `ManualTimeProvider`, `InMemoryKeyValueStore`, `StubHttpMessageHandler`, `RecordingApiLogger` from `CollabsKus.Tests/Support`.
+**Testing**: TUnit with async assertions. Use `ManualTimeProvider`, `InMemoryKeyValueStore`, `StubHttpMessageHandler`, `RecordingApiLogger` from `CollabsKus.Tests/Support`. Playwright test contexts call `ExternalServiceStubs.InstallAsync` so external APIs are never hit.
 
 **Package versions** are managed centrally in `Directory.Packages.props`.
 

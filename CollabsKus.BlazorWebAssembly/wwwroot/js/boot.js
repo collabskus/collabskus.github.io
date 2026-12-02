@@ -17,7 +17,8 @@
     var MAX_ISSUE_BODY = 6000;
 
     var WASM_SIMD_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11];
-    var WASM_EH_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 8, 1, 6, 0, 6, 64, 25, 11, 11];
+    var WASM_EXNREF_PROBE = [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 16, 1, 14, 0, 2, 105, 31, 64, 1, 3, 0, 0, 11, 0, 11, 26, 11];
+    var TRAILING_PUNCTUATION = '.,:;\'"`)]}>';
 
     var RE_INTEGRITY = /integrity|digest|subresource/i;
     var RE_NOT_APP_CONTENT = /magic (word|number)|expected magic|at byte 0\b|@\+0\b|HTTP status code is not ok|Unexpected token '?<|expected expression, got '<'|is not valid JSON/i;
@@ -25,7 +26,9 @@
     var RE_FRAMEWORK_SYNTAX = /SyntaxError[^\n]*_framework\//;
     var RE_FATAL = /CompileError|LinkError|(browser|engine)[^\n]{0,20}(doesn't|does not) support|Please use a modern version/i;
     var RE_STARTUP = /Failed to start platform|Unhandled exception|crit:|ManagedError|System\.\w+Exception|Microsoft\.[\w.]+Exception/i;
-    var RE_URL = /https?:\/\/[^\s'"()<>,]+/g;
+    var RE_URL = /https?:\/\/[^\s'"`()<>,]+/g;
+    var RE_OPTIONAL_ASSET = /\.(?:pdb|map|symbols)$/i;
+    var RE_ASSET_PATH = /\.(?:m?js|wasm|json|dat|css)$/i;
 
     var CAUSES = {
         noWebAssembly: {
@@ -41,10 +44,10 @@
         unsupportedBrowser: {
             title: 'Your browser is too old for this app',
             summary: 'WebAssembly works here, but this browser reported that it is missing features the .NET runtime needs.',
-            explanation: 'The .NET WebAssembly runtime relies on WebAssembly SIMD and WebAssembly exception handling. Mainstream browsers added both between 2021 and 2023. This browser was tested before anything was downloaded, and it reported at least one of them as unavailable, so starting the runtime would fail.',
+            explanation: 'The .NET WebAssembly runtime needs WebAssembly SIMD and the current form of WebAssembly exception handling (exnref). Chrome and Edge 137, Firefox 131 and Safari 18.4 or later have both; on iPhone and iPad that means iOS or iPadOS 18.4 or later. Some devices never get them, for example older iPhones that stop at iOS 16 and older 32-bit Android phones. This browser was tested before anything was downloaded, and it reported at least one of them as unavailable, so starting the runtime would fail.',
             steps: [
-                'Update your browser to its latest version.',
-                'If updates are not possible on this device (for example an older phone or tablet), try another browser or another device.',
+                'Update your browser to its latest version, or on iPhone and iPad update iOS or iPadOS.',
+                'If updates are not possible on this device (for example an older phone or tablet), try another device.',
                 'If you believe your browser is up to date, choose “Try anyway” and send us the technical details if it still fails.'
             ],
             canTryAnyway: true
@@ -229,11 +232,18 @@
         return full === originPrefix || full.indexOf(originPrefix + '/') === 0;
     }
 
+    function localPath(url) {
+        return absolute(url).slice(originPrefix.length).split('?')[0].split('#')[0];
+    }
+
     function isCritical(url) {
         if (!isLocal(url)) {
             return false;
         }
-        var path = absolute(url).slice(originPrefix.length).split('?')[0].split('#')[0];
+        var path = localPath(url);
+        if (RE_OPTIONAL_ASSET.test(path)) {
+            return false;
+        }
         return path.indexOf('/_framework/') !== -1
             || /\/appsettings\.json$/i.test(path)
             || /\/(js|css)\/[^\/]+\.(js|css)$/i.test(path)
@@ -294,8 +304,12 @@
         };
     }
 
+    function isThenable(value) {
+        return value !== null && value !== undefined && typeof value.then === 'function';
+    }
+
     function trackRequest(url, method, source) {
-        var entry = { url: url, method: method, source: source, status: null, error: null, settled: false };
+        var entry = { url: url, method: method, source: source, status: null, error: null, contentType: '', settled: false };
         state.requests.push(entry);
         if (state.requests.length > MAX_REQUEST_ENTRIES) {
             state.requests.shift();
@@ -323,32 +337,42 @@
         return 'GET';
     }
 
+    function responseType(response) {
+        try {
+            var value = response.headers ? response.headers.get('content-type') : null;
+            return value ? String(value).toLowerCase() : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
     function wrapFetch() {
         if (!originalFetch) {
             return;
         }
         window.fetch = function (input, init) {
             var result = originalFetch.apply(window, arguments);
-            if (state.ready || !result || typeof result.then !== 'function') {
+            if (state.ready || !isThenable(result)) {
                 return result;
             }
             var entry = trackRequest(requestUrl(input), requestMethod(input, init), 'fetch');
             state.pending++;
             touch();
-            var settle = function (status, error) {
+            var settle = function (status, error, contentType) {
                 if (entry.settled) {
                     return;
                 }
                 entry.settled = true;
                 entry.status = status;
                 entry.error = error;
+                entry.contentType = contentType;
                 state.pending--;
                 touch();
             };
             result.then(function (response) {
-                settle(response.status, null);
+                settle(response.status, null, responseType(response));
             }, function (error) {
-                settle(0, describeShort(error));
+                settle(0, describeShort(error), '');
             });
             return result;
         };
@@ -396,9 +420,20 @@
         }
     }
 
-    function probeWasm(bytes) {
+    function validates(bytes) {
         try {
             return WebAssembly.validate(new Uint8Array(bytes));
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function compiles(bytes) {
+        if (typeof WebAssembly.Module !== 'function') {
+            return false;
+        }
+        try {
+            return new WebAssembly.Module(new Uint8Array(bytes)) instanceof WebAssembly.Module;
         } catch (e) {
             return false;
         }
@@ -416,8 +451,8 @@
         }
         return {
             webAssembly: wasm,
-            webAssemblySimd: wasm && probeWasm(WASM_SIMD_PROBE),
-            webAssemblyExceptions: wasm && probeWasm(WASM_EH_PROBE),
+            webAssemblySimd: wasm && validates(WASM_SIMD_PROBE),
+            webAssemblyExceptions: wasm && compiles(WASM_EXNREF_PROBE),
             promise: typeof Promise === 'function',
             fetch: originalFetch !== null,
             localStorage: storage,
@@ -553,6 +588,18 @@
         return failures.concat(resourceTimingFailures(known));
     }
 
+    function webPageResponses() {
+        var latest = latestRequests();
+        var result = [];
+        for (var i = 0; i < latest.length; i++) {
+            var entry = latest[i];
+            if (entry.settled && entry.status >= 200 && entry.status < 300 && entry.contentType.indexOf('text/html') === 0 && isCritical(entry.url)) {
+                result.push(entry);
+            }
+        }
+        return result;
+    }
+
     function criticalOnly(failures) {
         var result = [];
         for (var i = 0; i < failures.length; i++) {
@@ -563,14 +610,56 @@
         return result;
     }
 
+    function isDigits(text) {
+        if (text.length === 0) {
+            return false;
+        }
+        for (var i = 0; i < text.length; i++) {
+            var code = text.charCodeAt(i);
+            if (code < 48 || code > 57) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function trimTrailingPunctuation(text) {
+        var end = text.length;
+        while (end > 0 && TRAILING_PUNCTUATION.indexOf(text.charAt(end - 1)) !== -1) {
+            end--;
+        }
+        return text.slice(0, end);
+    }
+
+    function stripLineAndColumn(text) {
+        var result = text;
+        for (var pass = 0; pass < 2; pass++) {
+            var colon = result.lastIndexOf(':');
+            if (colon <= 0 || !isDigits(result.slice(colon + 1))) {
+                break;
+            }
+            result = result.slice(0, colon);
+        }
+        return result;
+    }
+
+    function cleanLogUrl(raw) {
+        var text = raw;
+        var wasmFrame = text.indexOf(':wasm-function');
+        if (wasmFrame !== -1) {
+            text = text.slice(0, wasmFrame);
+        }
+        return trimTrailingPunctuation(stripLineAndColumn(trimTrailingPunctuation(text)));
+    }
+
     function urlsFromLog() {
         var urls = [];
         var text = state.log.join('\n');
         var match = text.match(RE_URL) || [];
         for (var i = 0; i < match.length; i++) {
-            var url = match[i].replace(/:\d+(:\d+)?$/, '').replace(/[.:;]+$/, '');
-            if (isCritical(url)) {
-                urls.push(absolute(url));
+            var url = cleanLogUrl(match[i]);
+            if (isCritical(url) && RE_ASSET_PATH.test(localPath(url))) {
+                addUnique(urls, absolute(url));
             }
         }
         return urls;
@@ -686,8 +775,20 @@
             (others > 0 ? ' and ' + others + (others === 1 ? ' other file' : ' other files') : '') + '.';
     }
 
+    function missingFeatureDetail() {
+        var missing = state.features ? missingRequirements(state.features) : [];
+        return missing.length > 0 ? 'Missing: ' + missing.join(', ') + '.' : '';
+    }
+
+    function webPageDetail(pages) {
+        var others = pages.length - 1;
+        return 'The server sent a web page instead of ' + shortUrl(pages[0].url) +
+            (others > 0 ? ' and ' + others + (others === 1 ? ' other file' : ' other files') : '') + '.';
+    }
+
     function decide(reason, failures) {
         var text = state.log.join('\n');
+        var pages = webPageResponses();
         var isServerError = function (status) { return status >= 500 || status === 429 || status === 408; };
         var isMissing = function (status) { return status === 404 || status === 410; };
         var isOther = function () { return true; };
@@ -697,6 +798,9 @@
         }
         if (firstWithStatus(failures, isServerError)) {
             return { cause: 'serverUnavailable', detail: statusDetail(failures, isServerError) };
+        }
+        if (pages.length > 0) {
+            return { cause: 'unexpectedContent', detail: webPageDetail(pages) };
         }
         if (firstWithStatus(failures, isMissing)) {
             return { cause: 'missingFiles', detail: statusDetail(failures, isMissing) };
@@ -718,7 +822,7 @@
             return { cause: 'unexpectedContent', detail: '' };
         }
         if (RE_ENGINE.test(text) || RE_FRAMEWORK_SYNTAX.test(text)) {
-            return { cause: 'unsupportedEngine', detail: '' };
+            return { cause: 'unsupportedEngine', detail: missingFeatureDetail() };
         }
         if (RE_STARTUP.test(text) || reason === 'blazorError') {
             return { cause: 'startup', detail: '' };
@@ -768,6 +872,13 @@
             for (var i = 0; i < failures.length; i++) {
                 var f = failures[i];
                 lines.push('  ' + f.method + ' ' + shortUrl(f.url) + ' -> ' + (f.status ? 'HTTP ' + f.status : 'no response') + (f.error ? ' (' + f.error + ')' : '') + ' [' + f.source + ']');
+            }
+        }
+        var pages = webPageResponses();
+        if (pages.length > 0) {
+            lines.push('', 'Web pages received instead of app files:');
+            for (var w = 0; w < pages.length; w++) {
+                lines.push('  ' + pages[w].method + ' ' + shortUrl(pages[w].url) + ' -> HTTP ' + pages[w].status + ' (' + pages[w].contentType + ')');
             }
         }
         lines.push('', 'Checks made after the failure:');
@@ -835,18 +946,22 @@
         return Promise.all(tasks);
     }
 
+    function reloadPage() {
+        window.location.reload();
+    }
+
     function reload(refresh) {
         var pending = refresh ? refreshShell() : null;
-        if (pending) {
-            pending.then(function () { window.location.reload(); }, function () { window.location.reload(); });
-        } else {
-            window.location.reload();
+        if (pending === null) {
+            reloadPage();
+            return;
         }
+        pending.then(reloadPage, reloadPage);
     }
 
     function clearCachesAndReload() {
         if (typeof Promise !== 'function') {
-            window.location.reload();
+            reloadPage();
             return;
         }
         var tasks = [];
@@ -861,12 +976,10 @@
             }));
         }
         var shell = refreshShell();
-        if (shell) {
+        if (shell !== null) {
             tasks.push(shell);
         }
-        Promise.all(tasks).then(null, function () { return null; }).then(function () {
-            window.location.reload();
-        });
+        Promise.all(tasks).then(reloadPage, reloadPage);
     }
 
     function copyReport(trigger, textArea) {
@@ -1095,11 +1208,11 @@
             var verdict = decide(reason, results ? mergeProbes(failures, results) : failures);
             fail(verdict.cause, verdict.detail);
         };
-        if (pending) {
-            pending.then(conclude, function () { conclude(null); });
-        } else {
+        if (pending === null) {
             conclude(null);
+            return;
         }
+        pending.then(conclude, function () { conclude(null); });
     }
 
     function markReady() {
@@ -1179,7 +1292,7 @@
         }
         try {
             var started = window.Blazor.start();
-            if (started && typeof started.then === 'function') {
+            if (isThenable(started)) {
                 started.then(null, function (error) { diagnose('startRejected', error); });
             }
         } catch (error) {

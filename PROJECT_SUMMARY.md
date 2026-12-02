@@ -1,6 +1,6 @@
 # Project Summary
 
-Kathmandu Calendar & Time — Blazor WebAssembly (.NET 10) PWA on GitHub Pages. See `README.md` for features, configuration and offline behaviour, and `CLAUDE.md` for architecture.
+Kathmandu Calendar & Time — Blazor WebAssembly (.NET 11) PWA on GitHub Pages. See `README.md` for features, configuration and offline behaviour, and `CLAUDE.md` for architecture.
 
 ## Projects
 
@@ -14,4 +14,5 @@ Kathmandu Calendar & Time — Blazor WebAssembly (.NET 10) PWA on GitHub Pages. 
 - API data cached in `localStorage`; checked before every request
 - Service worker caches the app for offline use
 - Moon and sun positions computed locally (Meeus)
+- Startup diagnostics (`js/boot.js`) probe for WebAssembly SIMD and exnref exception handling before downloading the runtime
 - Clock tick 200 ms, clock sync and calendar checks every 15 minutes (configurable)

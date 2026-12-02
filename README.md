@@ -34,6 +34,19 @@ Blazor WebAssembly (.NET 11) app for Kathmandu, Nepal: live Nepal time, Bikram S
 - After startup begins, HTTP evidence wins: a 503 from GitHub Pages is reported as a temporary hosting problem with automatic retries, never as an old browser.
 - `window.collabsBoot.report()` returns the startup report from the browser console.
 
+## Browser support
+
+The .NET 11 WebAssembly runtime needs WebAssembly SIMD and exnref exception handling: Chrome and Edge 137+, Firefox 131+, Safari 18.4+ (iOS/iPadOS 18.4+). Older browsers get the "too old" screen before anything downloads.
+
+| Device | Browser | Outcome |
+|--------|---------|---------|
+| Nexus 6, Android 11 (32-bit ARM) | Firefox 162 | No WebAssembly SIMD on this CPU, so the app cannot run. Reported as too old; "Try anyway" fails in the runtime and the report lists `Missing: WebAssembly SIMD.` |
+| iPhone 8 Plus, iOS 16.7 | Safari 16.6 | No exnref exception handling, and iOS 16 is the last version for this phone, so the app cannot run. Reported as too old |
+
+<img src="docs/llm/nexus6.png" alt="Error screen on Nexus 6" width="240"> <img src="docs/llm/iphoneeightplus.png" alt="Error screen on iPhone 8 Plus" width="240">
+
+Both screenshots were taken before the exnref check was added, when these devices still reached the runtime and saw "Your browser could not run the app".
+
 ## Configuration
 
 Every tunable value lives in `CollabsKus.BlazorWebAssembly/wwwroot/appsettings.json` and is bound to a validated options class in `Settings/`:
@@ -79,7 +92,7 @@ dotnet test CollabsKus.PlaywrightTests/CollabsKus.PlaywrightTests.csproj
 
 The dev server listens on http://localhost:5267 and https://localhost:7212. The development service worker is a no-op; offline support only applies to published builds.
 
-Playwright tests start the dev server themselves unless `BASE_URL` is set. The `dotnet` host is resolved to an absolute path from `DOTNET_HOST_PATH`, the running host, `DOTNET_ROOT`, the runtime directory or `PATH`.
+Playwright tests start the dev server themselves unless `BASE_URL` is set. The calendar API, time API and request logger are stubbed in every test context (`ExternalServiceStubs`, URLs read from the served `appsettings.json`), so the tests do not depend on third-party services. The `dotnet` host is resolved to an absolute path from `DOTNET_HOST_PATH`, the running host, `DOTNET_ROOT`, the runtime directory or `PATH`.
 
 ## Deployment
 

@@ -51,6 +51,7 @@ public class HomePageTests
       {
          Permissions = []   // deny geolocation → Kathmandu-only mode
       });
+      await ExternalServiceStubs.InstallAsync(_sharedContext, BaseUrl);
    }
 
    [After(Class)]
@@ -183,9 +184,6 @@ public class HomePageTests
    public async Task CalendarGrid_RendersSevenDayColumns()
    {
       await NavigateAsync();
-      // CalendarGrid renders only after the external calendar API has returned
-      // (it gates on CalendarData != null). Auto-wait on the locator handles
-      // that latency; in practice the API responds well within our timeout.
       var dayNameLocator = _page.Locator(".calendar-header .day-name");
       await dayNameLocator.First.WaitForAsync(new LocatorWaitForOptions
       {
@@ -268,6 +266,7 @@ public class HomePageTests
          Permissions = ["geolocation"],
          Geolocation = new Geolocation { Latitude = 40.7128f, Longitude = -74.006f }
       });
+      await ExternalServiceStubs.InstallAsync(geoContext, BaseUrl);
 
       var geoPage = await geoContext.NewPageAsync();
       geoPage.SetDefaultTimeout(AppReadyTimeoutMs);
