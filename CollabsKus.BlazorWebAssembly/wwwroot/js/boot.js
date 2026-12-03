@@ -588,13 +588,33 @@
         return failures.concat(resourceTimingFailures(known));
     }
 
+    function isWebPageInstead(url, status, contentType) {
+        return status >= 200 && status < 300 && typeof contentType === 'string' && contentType.indexOf('text/html') === 0 && isCritical(url);
+    }
+
+    function containsUrl(entries, url) {
+        var target = absolute(url);
+        for (var i = 0; i < entries.length; i++) {
+            if (absolute(entries[i].url) === target) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function webPageResponses() {
         var latest = latestRequests();
         var result = [];
         for (var i = 0; i < latest.length; i++) {
             var entry = latest[i];
-            if (entry.settled && entry.status >= 200 && entry.status < 300 && entry.contentType.indexOf('text/html') === 0 && isCritical(entry.url)) {
+            if (entry.settled && isWebPageInstead(entry.url, entry.status, entry.contentType)) {
                 result.push(entry);
+            }
+        }
+        for (var j = 0; j < state.probes.length; j++) {
+            var probe = state.probes[j];
+            if (isWebPageInstead(probe.url, probe.status, probe.contentType) && !containsUrl(result, probe.url)) {
+                result.push({ url: probe.url, method: 'HEAD', status: probe.status, contentType: probe.contentType });
             }
         }
         return result;
@@ -694,22 +714,22 @@
     function probeUrl(url) {
         return new Promise(function (resolve) {
             var done = false;
-            var finish = function (status, error) {
+            var finish = function (status, error, contentType) {
                 if (done) {
                     return;
                 }
                 done = true;
-                resolve({ url: url, status: status, error: error });
+                resolve({ url: url, status: status, error: error, contentType: contentType });
             };
             var timer = window.setTimeout(function () {
-                finish(0, 'no answer within ' + Math.round(PROBE_TIMEOUT_MS / 1000) + ' s');
+                finish(0, 'no answer within ' + Math.round(PROBE_TIMEOUT_MS / 1000) + ' s', '');
             }, PROBE_TIMEOUT_MS);
             originalFetch.call(window, url, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' }).then(function (response) {
                 window.clearTimeout(timer);
-                finish(response.status, null);
+                finish(response.status, null, responseType(response));
             }, function (error) {
                 window.clearTimeout(timer);
-                finish(0, describeShort(error));
+                finish(0, describeShort(error), '');
             });
         });
     }
@@ -887,7 +907,7 @@
         } else {
             for (var p = 0; p < state.probes.length; p++) {
                 var probe = state.probes[p];
-                lines.push('  HEAD ' + shortUrl(probe.url) + ' -> ' + (probe.status ? 'HTTP ' + probe.status : 'no response') + (probe.error ? ' (' + probe.error + ')' : ''));
+                lines.push('  HEAD ' + shortUrl(probe.url) + ' -> ' + (probe.status ? 'HTTP ' + probe.status : 'no response') + (probe.contentType ? ' [' + probe.contentType + ']' : '') + (probe.error ? ' (' + probe.error + ')' : ''));
             }
         }
         lines.push('', 'Messages captured while loading:');

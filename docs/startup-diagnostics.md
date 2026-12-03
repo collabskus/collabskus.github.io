@@ -14,13 +14,13 @@ Preflight runs before anything downloads:
 
 The probes match the checks the .NET runtime makes before it starts (`wasm-feature-detect` `simd` and `exceptionsFinal`). The runtime needs exnref exception handling (Chrome/Edge 137, Firefox 131, Safari 18.4), not the older `try`/`catch` form, so a browser with only the older form is reported before anything downloads instead of failing inside the runtime.
 
-After `Blazor.start()`, a failure (rejection, `#blazor-error-ui` shown before first render, fatal runtime message, or stall) is diagnosed from evidence. Only same-origin `_framework/*` files, `appsettings.json`, `js/*.js`, `css/*.css` and the scoped `*.styles.css` count; third-party failures (telemetry SDK, calendar API) and optional debug files (`.pdb`, `.map`, `.symbols`) are listed in the report but never decide the cause. Failed files without a status, and app files named in error messages (after removing line and column numbers, wasm frame suffixes and trailing punctuation), are re-checked with a `HEAD` request (`cache: 'no-store'`). The fetch wrapper records each response's content type, so a file that arrives as `text/html` with a 2xx status is direct evidence.
+After `Blazor.start()`, a failure (rejection, `#blazor-error-ui` shown before first render, fatal runtime message, or stall) is diagnosed from evidence. Only same-origin `_framework/*` files, `appsettings.json`, `js/*.js`, `css/*.css` and the scoped `*.styles.css` count; third-party failures (telemetry SDK, calendar API) and optional debug files (`.pdb`, `.map`, `.symbols`) are listed in the report but never decide the cause. Failed files without a status, and app files named in error messages (after removing line and column numbers, wasm frame suffixes and trailing punctuation), are re-checked with a `HEAD` request (`cache: 'no-store'`). The fetch wrapper and the `HEAD` re-checks record each response's content type, so an app file that comes back as `text/html` with a 2xx status is direct evidence. The re-check matters because the .NET loader fetches its files with an `integrity` hash: a web page in place of `dotnet.native.wasm` fails that check and the browser rejects the fetch with no status, so only the re-check sees what the server actually sent.
 
 | Priority | Evidence | Cause |
 |---|---|---|
 | 1 | `navigator.onLine === false` | `offline` (reloads when back online) |
 | 2 | HTTP 5xx, 429 or 408 | `serverUnavailable` (auto retry) |
-| 3 | An app file answered 2xx with `text/html` | `unexpectedContent` |
+| 3 | An app file answered 2xx with `text/html`, while loading or in the `HEAD` re-check | `unexpectedContent` |
 | 4 | HTTP 404 or 410 | `missingFiles` (refreshes cached `index.html` and loader, auto retry) |
 | 5 | Any other HTTP 4xx | `blocked` |
 | 6 | Integrity or digest messages | `integrity` |

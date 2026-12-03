@@ -81,10 +81,9 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 503);
 
-      string cause = await WaitForErrorScreenAsync();
+      await AssertCauseAsync("serverUnavailable");
       string? title = await _page.Locator("#boot-error .boot-error-title").TextContentAsync();
 
-      await Assert.That(cause).IsEqualTo("serverUnavailable");
       await Assert.That(title!.Contains("too old", StringComparison.OrdinalIgnoreCase)).IsFalse();
    }
 
@@ -93,7 +92,7 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/blazor.webassembly*.js", 503);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("serverUnavailable");
+      await AssertCauseAsync("serverUnavailable");
    }
 
    [Test]
@@ -101,7 +100,7 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 404);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("missingFiles");
+      await AssertCauseAsync("missingFiles");
    }
 
    [Test]
@@ -109,7 +108,7 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 200);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("unexpectedContent");
+      await AssertCauseAsync("unexpectedContent");
    }
 
    [Test]
@@ -117,10 +116,9 @@ public class StartupDiagnosticsTests
    {
       await _page.AddInitScriptAsync("WebAssembly.validate = function () { return false; };");
 
-      string cause = await WaitForErrorScreenAsync();
+      await AssertCauseAsync("unsupportedBrowser");
       int tryAnyway = await _page.Locator("#boot-error button", new PageLocatorOptions { HasText = "Try anyway" }).CountAsync();
 
-      await Assert.That(cause).IsEqualTo("unsupportedBrowser");
       await Assert.That(tryAnyway).IsEqualTo(1);
    }
 
@@ -129,10 +127,9 @@ public class StartupDiagnosticsTests
    {
       await _page.AddInitScriptAsync("WebAssembly.Module = function () { throw new WebAssembly.CompileError('exnref is not supported'); };");
 
-      string cause = await WaitForErrorScreenAsync();
+      await AssertCauseAsync("unsupportedBrowser");
       string? summary = await _page.Locator("#boot-error .boot-error-summary").TextContentAsync();
 
-      await Assert.That(cause).IsEqualTo("unsupportedBrowser");
       await Assert.That(summary!.Contains("exception handling", StringComparison.Ordinal)).IsTrue();
    }
 
@@ -142,7 +139,7 @@ public class StartupDiagnosticsTests
       await RespondWithStatusAsync("**/_framework/*.pdb", 404);
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 200);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("unexpectedContent");
+      await AssertCauseAsync("unexpectedContent");
    }
 
    private Task GotoAsync() =>
@@ -166,5 +163,17 @@ public class StartupDiagnosticsTests
       var screen = _page.Locator("#boot-error");
       await screen.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible });
       return await screen.GetAttributeAsync("data-cause") ?? string.Empty;
+   }
+
+   private async Task AssertCauseAsync(string expected)
+   {
+      string cause = await WaitForErrorScreenAsync();
+      if (!string.Equals(cause, expected, StringComparison.Ordinal))
+      {
+         string report = await _page.EvaluateAsync<string>("() => window.collabsBoot ? window.collabsBoot.report() : ''");
+         throw new InvalidOperationException($"Expected startup cause \"{expected}\" but got \"{cause}\".{Environment.NewLine}{report}");
+      }
+
+      await Assert.That(cause).IsEqualTo(expected);
    }
 }
