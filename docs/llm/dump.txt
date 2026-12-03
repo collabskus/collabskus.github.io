@@ -1,7 +1,7 @@
 
 ===============================================================================
 ASP.NET PROJECT EXPORT
-Generated: 12/03/2026 07:15:48
+Generated: 12/03/2026 07:27:05
 Project Path: D:\DEV\personal\collabskus
 ===============================================================================
 
@@ -8110,8 +8110,8 @@ MODIFIED: 12/02/2026 13:34:00
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.BlazorWebAssembly\wwwroot\js\boot.js
-SIZE: 52.45 KB
-MODIFIED: 12/02/2026 15:44:48
+SIZE: 53.34 KB
+MODIFIED: 12/03/2026 07:17:43
 ================================================================================
 
 (function () {
@@ -8704,13 +8704,33 @@ MODIFIED: 12/02/2026 15:44:48
         return failures.concat(resourceTimingFailures(known));
     }
 
+    function isWebPageInstead(url, status, contentType) {
+        return status >= 200 && status < 300 && typeof contentType === 'string' && contentType.indexOf('text/html') === 0 && isCritical(url);
+    }
+
+    function containsUrl(entries, url) {
+        var target = absolute(url);
+        for (var i = 0; i < entries.length; i++) {
+            if (absolute(entries[i].url) === target) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function webPageResponses() {
         var latest = latestRequests();
         var result = [];
         for (var i = 0; i < latest.length; i++) {
             var entry = latest[i];
-            if (entry.settled && entry.status >= 200 && entry.status < 300 && entry.contentType.indexOf('text/html') === 0 && isCritical(entry.url)) {
+            if (entry.settled && isWebPageInstead(entry.url, entry.status, entry.contentType)) {
                 result.push(entry);
+            }
+        }
+        for (var j = 0; j < state.probes.length; j++) {
+            var probe = state.probes[j];
+            if (isWebPageInstead(probe.url, probe.status, probe.contentType) && !containsUrl(result, probe.url)) {
+                result.push({ url: probe.url, method: 'HEAD', status: probe.status, contentType: probe.contentType });
             }
         }
         return result;
@@ -8810,22 +8830,22 @@ MODIFIED: 12/02/2026 15:44:48
     function probeUrl(url) {
         return new Promise(function (resolve) {
             var done = false;
-            var finish = function (status, error) {
+            var finish = function (status, error, contentType) {
                 if (done) {
                     return;
                 }
                 done = true;
-                resolve({ url: url, status: status, error: error });
+                resolve({ url: url, status: status, error: error, contentType: contentType });
             };
             var timer = window.setTimeout(function () {
-                finish(0, 'no answer within ' + Math.round(PROBE_TIMEOUT_MS / 1000) + ' s');
+                finish(0, 'no answer within ' + Math.round(PROBE_TIMEOUT_MS / 1000) + ' s', '');
             }, PROBE_TIMEOUT_MS);
             originalFetch.call(window, url, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' }).then(function (response) {
                 window.clearTimeout(timer);
-                finish(response.status, null);
+                finish(response.status, null, responseType(response));
             }, function (error) {
                 window.clearTimeout(timer);
-                finish(0, describeShort(error));
+                finish(0, describeShort(error), '');
             });
         });
     }
@@ -9003,7 +9023,7 @@ MODIFIED: 12/02/2026 15:44:48
         } else {
             for (var p = 0; p < state.probes.length; p++) {
                 var probe = state.probes[p];
-                lines.push('  HEAD ' + shortUrl(probe.url) + ' -> ' + (probe.status ? 'HTTP ' + probe.status : 'no response') + (probe.error ? ' (' + probe.error + ')' : ''));
+                lines.push('  HEAD ' + shortUrl(probe.url) + ' -> ' + (probe.status ? 'HTTP ' + probe.status : 'no response') + (probe.contentType ? ' [' + probe.contentType + ']' : '') + (probe.error ? ' (' + probe.error + ')' : ''));
             }
         }
         lines.push('', 'Messages captured while loading:');
@@ -10830,8 +10850,8 @@ MODIFIED: 03/03/2026 19:27:30
 
 ================================================================================
 FILE: :\DEV\personal\collabskus\CollabsKus.PlaywrightTests\StartupDiagnosticsTests.cs
-SIZE: 5.72 KB
-MODIFIED: 12/02/2026 15:46:21
+SIZE: 5.88 KB
+MODIFIED: 12/03/2026 07:18:35
 ================================================================================
 
 namespace CollabsKus.PlaywrightTests;
@@ -10917,10 +10937,9 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 503);
 
-      string cause = await WaitForErrorScreenAsync();
+      await AssertCauseAsync("serverUnavailable");
       string? title = await _page.Locator("#boot-error .boot-error-title").TextContentAsync();
 
-      await Assert.That(cause).IsEqualTo("serverUnavailable");
       await Assert.That(title!.Contains("too old", StringComparison.OrdinalIgnoreCase)).IsFalse();
    }
 
@@ -10929,7 +10948,7 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/blazor.webassembly*.js", 503);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("serverUnavailable");
+      await AssertCauseAsync("serverUnavailable");
    }
 
    [Test]
@@ -10937,7 +10956,7 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 404);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("missingFiles");
+      await AssertCauseAsync("missingFiles");
    }
 
    [Test]
@@ -10945,7 +10964,7 @@ public class StartupDiagnosticsTests
    {
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 200);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("unexpectedContent");
+      await AssertCauseAsync("unexpectedContent");
    }
 
    [Test]
@@ -10953,10 +10972,9 @@ public class StartupDiagnosticsTests
    {
       await _page.AddInitScriptAsync("WebAssembly.validate = function () { return false; };");
 
-      string cause = await WaitForErrorScreenAsync();
+      await AssertCauseAsync("unsupportedBrowser");
       int tryAnyway = await _page.Locator("#boot-error button", new PageLocatorOptions { HasText = "Try anyway" }).CountAsync();
 
-      await Assert.That(cause).IsEqualTo("unsupportedBrowser");
       await Assert.That(tryAnyway).IsEqualTo(1);
    }
 
@@ -10965,10 +10983,9 @@ public class StartupDiagnosticsTests
    {
       await _page.AddInitScriptAsync("WebAssembly.Module = function () { throw new WebAssembly.CompileError('exnref is not supported'); };");
 
-      string cause = await WaitForErrorScreenAsync();
+      await AssertCauseAsync("unsupportedBrowser");
       string? summary = await _page.Locator("#boot-error .boot-error-summary").TextContentAsync();
 
-      await Assert.That(cause).IsEqualTo("unsupportedBrowser");
       await Assert.That(summary!.Contains("exception handling", StringComparison.Ordinal)).IsTrue();
    }
 
@@ -10978,7 +10995,7 @@ public class StartupDiagnosticsTests
       await RespondWithStatusAsync("**/_framework/*.pdb", 404);
       await RespondWithStatusAsync("**/_framework/dotnet.native*.wasm", 200);
 
-      await Assert.That(await WaitForErrorScreenAsync()).IsEqualTo("unexpectedContent");
+      await AssertCauseAsync("unexpectedContent");
    }
 
    private Task GotoAsync() =>
@@ -11002,6 +11019,18 @@ public class StartupDiagnosticsTests
       var screen = _page.Locator("#boot-error");
       await screen.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible });
       return await screen.GetAttributeAsync("data-cause") ?? string.Empty;
+   }
+
+   private async Task AssertCauseAsync(string expected)
+   {
+      string cause = await WaitForErrorScreenAsync();
+      if (!string.Equals(cause, expected, StringComparison.Ordinal))
+      {
+         string report = await _page.EvaluateAsync<string>("() => window.collabsBoot ? window.collabsBoot.report() : ''");
+         throw new InvalidOperationException($"Expected startup cause \"{expected}\" but got \"{cause}\".{Environment.NewLine}{report}");
+      }
+
+      await Assert.That(cause).IsEqualTo(expected);
    }
 }
 
@@ -20691,7 +20720,7 @@ MODIFIED: 12/03/2026 07:10:54
 
 
 ===============================================================================
-EXPORT COMPLETED: 12/03/2026 07:16:06
+EXPORT COMPLETED: 12/03/2026 07:27:25
 Total Files Exported: 120
 Output File: .\docs\llm\dump.txt
 ===============================================================================
